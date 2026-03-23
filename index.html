@@ -222,10 +222,69 @@ footer{background:#0F0807;color:rgba(255,255,255,.5);padding:4rem 3% 2rem}
 .footer-col a:hover{color:var(--rose)}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:0.7rem}
 .footer-bottom a{color:rgba(255,255,255,.35);text-decoration:none}
+/* ENHANCED CARD ANIMATIONS */
+.gallery-item,.conn-card,.feat-tile{position:relative;overflow:hidden}
+.gallery-item::before,.conn-card::before,.feat-tile::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(232,150,142,.2) 0%,transparent 70%);opacity:0;pointer-events:none;transition:opacity .4s ease}
+.gallery-item:hover::before,.conn-card:hover::before,.feat-tile:hover::before{opacity:1}
+.feat-tile-title{transition:color .3s ease}
+.feat-tile:hover .feat-tile-title{color:var(--rose-light)}
 
+/* BUTTON ANIMATIONS */
+.btn-cta-white,.btn-cta-outline,.btn-signin,.btn-join,.hero-cta-main{position:relative}
+.btn-cta-white::after,.btn-cta-outline::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);border-radius:inherit;opacity:0;pointer-events:none}
+.btn-cta-white:active::after{animation:ripple .4s ease-out}
+.btn-cta-outline:active::after{animation:ripple-light .4s ease-out}
+@keyframes ripple{0%{transform:scale(0);opacity:.8}100%{transform:scale(4);opacity:0}}
+@keyframes ripple-light{0%{transform:scale(0);opacity:.6}100%{transform:scale(4);opacity:0}}
 /* ANIMATIONS */
+/* STATS SECTION */
+.stats-section{background:linear-gradient(135deg,#FAE8E6 0%,#FFFBF9 50%,#F5D0CC 100%);padding:4rem 3%;position:relative;overflow:hidden}
+.stats-container{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;align-items:center}
+.stat-item{text-align:center;padding:2rem 1rem;opacity:0;animation:fadeSlideUp .8s ease forwards;animation-delay:var(--delay,0s)}
+.stat-item:nth-child(1){--delay:.1s}
+.stat-item:nth-child(3){--delay:.2s}
+.stat-item:nth-child(5){--delay:.3s}
+.stat-item:nth-child(7){--delay:.4s}
+.stat-count{position:relative;margin-bottom:1rem;min-height:60px;display:flex;align-items:center;justify-content:center}
+.stat-number{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:600;color:var(--rose-deep);display:block;transition:transform .3s ease}
+.stat-item:hover .stat-number{transform:scale(1.05)}
+.stat-label{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--text-dark);margin-bottom:0.3rem}
+.stat-sub{font-size:0.75rem;color:var(--text-mid);letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.stat-divider{display:none;height:40px;width:1px;background:rgba(196,99,90,.15);margin:0 auto}
+@media(min-width:768px){
+  .stat-divider{display:block}
+  .stat-item:nth-child(even){display:none}
+}
+
+/* PERSONALITY VIBE SECTION */
+.vibe-section{padding:5rem 3%;background:var(--cream)}
+.vibe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem}
+.vibe-card{background:var(--white);border-radius:16px;padding:2rem 1.5rem;text-align:center;border:1.5px solid var(--border);cursor:pointer;transition:all .4s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.vibe-card::before{content:'';position:absolute;inset:-50%;background:radial-gradient(circle,rgba(232,150,142,.15) 0%,transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.vibe-card:hover{border-color:var(--rose);transform:translateY(-8px);box-shadow:0 20px 50px rgba(196,99,90,.15)}
+.vibe-card:hover::before{opacity:1}
+.vibe-active::before{opacity:1}
+.vibe-icon{font-size:2.4rem;color:var(--rose-deep);margin-bottom:1rem;transition:transform .3s ease}
+.vibe-card:hover .vibe-icon{transform:scale(1.15) rotate(-5deg)}
+.vibe-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--text-dark);margin-bottom:0.6rem}
+.vibe-desc{font-size:0.8rem;color:var(--text-mid);line-height:1.55;margin-bottom:1.2rem}
+.vibe-match-pct{display:flex;align-items:center;justify-content:center;gap:0.8rem;margin-top:1rem}
+.match-circle{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--rose-light),var(--rose-deep));color:#fff;font-weight:700;font-size:0.85rem;box-shadow:0 4px 15px rgba(196,99,90,.25)}
+.vibe-card:hover .match-circle{transform:scale(1.1);box-shadow:0 8px 25px rgba(196,99,90,.35)}
+.vibe-match-pct{font-size:0.75rem;color:var(--text-mid);font-weight:600;letter-spacing:.05em}
+
+/* TRUST BADGES */
+.trust-badges{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:2.5rem;flex-wrap:wrap;padding-top:2rem;border-top:1px solid rgba(255,255,255,.15)}
+.badge{display:flex;align-items:center;gap:0.6rem;font-size:0.8rem;color:rgba(255,255,255,.7);font-weight:500}
+.badge i{font-size:1.1rem;color:var(--gold-light)}
+
+/* ENHANCED ANIMATIONS */
 .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
 
 /* RESPONSIVE */
 @media(max-width:768px){
@@ -233,7 +292,11 @@ footer{background:#0F0807;color:rgba(255,255,255,.5);padding:4rem 3% 2rem}
   .hamburger{display:flex}
   .hero{padding:0}
   .carousel-section{padding:3rem 3%}
+  .stats-section{padding:3rem 3%}
+  .stats-container{gap:1rem;grid-template-columns:1fr 1fr}
+  .stat-divider{display:none}
   .gallery-grid{grid-template-columns:1fr}
+  .vibe-grid{grid-template-columns:1fr 1fr;gap:1rem}
   .section-connections{padding:3.5rem 3%}
   .features-strip{padding:3.5rem 3%}
   .story-section{padding:3.5rem 3%}
@@ -243,11 +306,16 @@ footer{background:#0F0807;color:rgba(255,255,255,.5);padding:4rem 3% 2rem}
   .hiw-grid::before{display:none}
   .testi-section{padding:3.5rem 0}
   .big-cta{padding:4rem 3%}
+  .trust-badges{gap:1rem;font-size:0.7rem}
   .footer-top{grid-template-columns:1fr 1fr}
   .conn-grid{grid-template-columns:1fr}
 }
 
 @media(max-width:520px){
+  .stats-container{grid-template-columns:1fr}
+  .vibe-grid{grid-template-columns:1fr}
+  .trust-badges{flex-direction:column;gap:0.8rem}
+  .badge{font-size:0.7rem}
   .nav-logo{font-size:1.2rem}
   .hero h1{font-size:clamp(1.8rem,6vw,2.8rem)}
   .hero-sub{font-size:0.85rem;max-width:90%}
@@ -341,6 +409,35 @@ footer{background:#0F0807;color:rgba(255,255,255,.5);padding:4rem 3% 2rem}
   <div class="scroll-hint"><div class="scroll-mouse"><div class="scroll-wheel"></div></div><span>Scroll</span></div>
 </section>
 
+<!-- TRUST & CREDIBILITY STATS SECTION -->
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stat-item reveal">
+      <div class="stat-count"><span class="stat-number" data-target="2500000">0</span></div>
+      <div class="stat-label">Active Members</div>
+      <div class="stat-sub">Growing community worldwide</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal">
+      <div class="stat-count"><span class="stat-number" data-target="48000">0</span></div>
+      <div class="stat-label">Couples Matched</div>
+      <div class="stat-sub">Real love stories daily</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal">
+      <div class="stat-count"><span class="stat-number" data-target="10000">0</span></div>
+      <div class="stat-label">Matches Per Day</div>
+      <div class="stat-sub">Meaningful connections</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal">
+      <div class="stat-count"><span class="stat-number" data-target="180">0</span></div>
+      <div class="stat-label">Countries</div>
+      <div class="stat-sub">Global community</div>
+    </div>
+  </div>
+</section>
+
 <!-- IMAGE GALLERY SHOWCASE -->
 <section class="carousel-section" id="gallery">
   <div class="inner">
@@ -362,6 +459,39 @@ footer{background:#0F0807;color:rgba(255,255,255,.5);padding:4rem 3% 2rem}
     <div class="gallery-item">
       <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=300&h=300&fit=crop" alt="Couple on adventure" class="gallery-item-img"/>
       <div class="gallery-item-label">Shared Adventures</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONALITY VIBE SECTION -->
+<section class="vibe-section">
+  <div class="inner">
+    <div class="reveal"><div class="section-eyebrow">Find Your Match</div><h2 class="section-headline">What's your <em>romantic vibe?</em></h2><p class="section-sub">Discover your personality type and find matches that align with your energy and values.</p></div>
+    <div class="vibe-grid">
+      <div class="vibe-card reveal" onmouseover="this.classList.add('vibe-active')" onmouseout="this.classList.remove('vibe-active')">
+        <div class="vibe-icon"><i class="fa-solid fa-heart"></i></div>
+        <div class="vibe-title">The Romantic</div>
+        <div class="vibe-desc">Passionate, genuine, looking for deep emotional connection</div>
+        <div class="vibe-match-pct"><span class="match-circle">92%</span> Match Potential</div>
+      </div>
+      <div class="vibe-card reveal" onmouseover="this.classList.add('vibe-active')" onmouseout="this.classList.remove('vibe-active')">
+        <div class="vibe-icon"><i class="fa-solid fa-compass"></i></div>
+        <div class="vibe-title">The Adventurer</div>
+        <div class="vibe-desc">Exploration-driven, fun-loving, seeking spontaneous experiences</div>
+        <div class="vibe-match-pct"><span class="match-circle">88%</span> Match Potential</div>
+      </div>
+      <div class="vibe-card reveal" onmouseover="this.classList.add('vibe-active')" onmouseout="this.classList.remove('vibe-active')">
+        <div class="vibe-icon"><i class="fa-solid fa-handshake"></i></div>
+        <div class="vibe-title">The Caregiver</div>
+        <div class="vibe-desc">Nurturing, compassionate, devoted to mutual support</div>
+        <div class="vibe-match-pct"><span class="match-circle">95%</span> Match Potential</div>
+      </div>
+      <div class="vibe-card reveal" onmouseover="this.classList.add('vibe-active')" onmouseout="this.classList.remove('vibe-active')">
+        <div class="vibe-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <div class="vibe-title">The Intellectual</div>
+        <div class="vibe-desc">Curious, thoughtful, valuing deep conversations</div>
+        <div class="vibe-match-pct"><span class="match-circle">91%</span> Match Potential</div>
+      </div>
     </div>
   </div>
 </section>
@@ -478,6 +608,11 @@ footer{background:#0F0807;color:rgba(255,255,255,.5);padding:4rem 3% 2rem}
     <div class="cta-btns reveal reveal-delay-3">
       <a href="signup.html" class="btn-cta-white">Create Free Account <i class="fa-solid fa-leaf"></i></a>
       <a href="login.html" class="btn-cta-outline">Already a member? Sign in →</a>
+    </div>
+    <div class="trust-badges reveal reveal-delay-4">
+      <div class="badge"><i class="fa-solid fa-shield-heart"></i> <span>Verified Profiles</span></div>
+      <div class="badge"><i class="fa-solid fa-lock"></i> <span>SSL Encrypted</span></div>
+      <div class="badge"><i class="fa-solid fa-check-circle"></i> <span>Age Verified</span></div>
     </div>
   </div>
 </section>
@@ -604,6 +739,34 @@ const ro = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 
 document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// ANIMATED STATS COUNTER
+function animateCounter(element, target, duration = 2000) {
+  let start = 0;
+  const increment = target / (duration / 16);
+  const interval = setInterval(() => {
+    start += increment;
+    if (start >= target) {
+      element.textContent = target.toLocaleString();
+      clearInterval(interval);
+    } else {
+      element.textContent = Math.floor(start).toLocaleString();
+    }
+  }, 16);
+}
+
+const statNumbers = document.querySelectorAll('.stat-number');
+const statsObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = parseInt(e.target.dataset.target);
+      animateCounter(e.target, target);
+      statsObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+statNumbers.forEach(num => statsObserver.observe(num));
 </script>
 </body>
 </html>
