@@ -72,9 +72,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-d
 
 /* HERO CAROUSEL */
 .carousel-container{position:absolute;inset:0;z-index:0;width:100%;height:100%}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 0.8s ease;background-size:cover;background-position:center}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 0.8s ease;overflow:hidden}
+.slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .slide.active{opacity:1;z-index:1}
-.slide-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(28,15,13,.5) 30%,rgba(28,15,13,.7) 100%)}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.35),rgba(0,0,0,.35));z-index:2;pointer-events:none}
 
 .carousel-controls{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:1rem;align-items:center}
 .carousel-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s;border:1.5px solid rgba(255,255,255,.5)}
@@ -374,9 +375,18 @@ footer{background:#0F0807;color:rgba(255,255,255,.5);padding:4rem 3% 2rem}
 <!-- HERO WITH IMAGE CAROUSEL -->
 <section class="hero" id="hero">
   <div class="carousel-container">
-    <div class="slide active" style="background-image:linear-gradient(135deg,rgba(0,0,0,.35),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1570186754792-f80fcf6baf90?w=1920&h=1080&fit=crop');background-size:cover;background-position:center"><div class="slide-overlay"></div></div>
-    <div class="slide" style="background-image:linear-gradient(135deg,rgba(0,0,0,.35),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1516729172707-c4586801f72e?w=1920&h=1080&fit=crop');background-size:cover;background-position:center"><div class="slide-overlay"></div></div>
-    <div class="slide" style="background-image:linear-gradient(135deg,rgba(0,0,0,.35),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&h=1080&fit=crop');background-size:cover;background-position:center"><div class="slide-overlay"></div></div>
+    <div class="slide active">
+      <img src="https://images.unsplash.com/photo-1570186754792-f80fcf6baf90?w=1920&h=1080&fit=crop" alt="Couple in love" class="slide-img"/>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1516729172707-c4586801f72e?w=1920&h=1080&fit=crop" alt="Romantic couple" class="slide-img"/>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&h=1080&fit=crop" alt="Happy couple" class="slide-img"/>
+      <div class="slide-overlay"></div>
+    </div>
   </div>
 
   <div class="hero-content">
