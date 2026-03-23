@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Novas Admin</title>
+<meta name="description" content="Novas Dating Admin Panel">
+<meta name="keywords" content="admin, Novas, dating">
+<meta property="og:title" content="Novas Admin">
+<meta property="og:description" content="Novas Dating Admin Panel">
+<meta property="og:image" content="/images/Novas-logo.png">
+<meta property="og:url" content="/admin/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Novas Admin">
+<meta name="twitter:description" content="Novas Dating Admin Panel">
+<meta name="twitter:image" content="/images/Novas-logo.png">
+<link rel="canonical" href="/admin/">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--rose:#C4635A;--gold:#C9924A;--bg:#0F0807;--card:#1A0E0D;--card2:#231514;--border:rgba(196,99,90,.18);--text:#F8EDEC;--text2:#A06A6A;--green:#2D7A4A;--red:#C4635A}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.login-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:3rem;width:100%;max-width:400px;text-align:center}
+.login-logo{font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--rose);margin-bottom:.4rem}
+.login-sub{color:var(--text2);font-size:.85rem;margin-bottom:2rem}
+.form-group{margin-bottom:1.2rem;text-align:left}
+.form-group label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin-bottom:.5rem}
+.form-group input{width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+.form-group input:focus{border-color:var(--rose)}
+.btn-login{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,var(--rose),var(--gold));color:#fff;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:opacity .2s;margin-top:.5rem}
+.btn-login:hover{opacity:.9}
+.err{color:var(--red);font-size:.82rem;margin-top:.5rem}
+
+/* DASHBOARD */
+#dashboard{display:none;flex-direction:row;min-height:100vh}
+.sidebar{width:220px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:1.5rem 0;display:flex;flex-direction:column}
+.sidebar-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--rose);padding:0 1.5rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:12px 1.5rem;cursor:pointer;font-size:.88rem;color:var(--text2);transition:all .2s;border-left:3px solid transparent}
+.nav-item:hover,.nav-item.active{color:var(--text);background:rgba(196,99,90,.08);border-left-color:var(--rose)}
+.nav-item.logout-item{padding:8px 0;margin-top:.5rem}
+.select-width-sm{width:130px}
+.select-width-md{width:150px}
+.nav-item .icon{font-size:1rem;width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;padding:1rem 1.5rem;border-top:1px solid var(--border)}
+.sidebar-user{font-size:.8rem;color:var(--text2)}
+
+.main{flex:1;overflow-y:auto;padding:2rem}
+.page-header{margin-bottom:2rem}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;color:var(--text);margin-bottom:.3rem}
+.page-sub{font-size:.85rem;color:var(--text2)}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.4rem;transition:border-color .2s}
+.stat-card:hover{border-color:rgba(196,99,90,.4)}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--text);line-height:1}
+.stat-label{font-size:.73rem;color:var(--text2);margin-top:.4rem;letter-spacing:.05em;text-transform:uppercase}
+.stat-sub{font-size:.75rem;color:#4CAF50;margin-top:.3rem}
+
+/* TABLES */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:2rem}
+.card-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:1rem;font-weight:600}
+.card-actions{display:flex;gap:.7rem;align-items:center}
+.search-input{padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.82rem;outline:none;width:220px}
+.search-input:focus{border-color:var(--rose)}
+.table{width:100%;border-collapse:collapse}
+.table th{padding:10px 16px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);text-align:left;border-bottom:1px solid var(--border)}
+.table td{padding:12px 16px;font-size:.84rem;border-bottom:1px solid rgba(196,99,90,.08)}
+.table tr:last-child td{border-bottom:none}
+.table tr:hover td{background:rgba(255,255,255,.02)}
+.avatar-sm{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--gold));display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;vertical-align:middle;margin-right:8px}
+.badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.68rem;font-weight:700;letter-spacing:.04em}
+.badge-active{background:rgba(76,175,80,.15);color:#4CAF50}
+.badge-banned{background:rgba(196,99,90,.15);color:var(--red)}
+.badge-verified{background:rgba(201,146,74,.15);color:var(--gold)}
+.badge-pending{background:rgba(255,193,7,.15);color:#FFC107}
+.badge-muted{background:rgba(255,255,255,.06);color:var(--text2)}
+
+.stat-val-warning{color:#FFC107}
+.stat-val-large{font-size:1.4rem}
+.text-muted{color:var(--text2)}
+.text-truncate{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-spaced{margin-left:4px}
+
+.action-btn{padding:5px 12px;border-radius:6px;font-size:.75rem;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s}
+.action-btn:hover{opacity:.8}
+.btn-ban{background:rgba(196,99,90,.2);color:var(--red)}
+.btn-verify{background:rgba(201,146,74,.2);color:var(--gold)}
+.btn-view{background:rgba(255,255,255,.08);color:var(--text)}
+.btn-resolve{background:rgba(76,175,80,.2);color:#4CAF50}
+
+/* PAGES */
+.tab-page{display:none}
+.tab-page.active{display:block}
+
+/* Pagination */
+.pagination{display:flex;align-items:center;gap:.5rem;padding:1rem 1.5rem;justify-content:flex-end}
+.pg-btn{padding:6px 12px;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:.8rem;font-family:'DM Sans',sans-serif;transition:all .2s}
+.pg-btn:hover,.pg-btn.active{border-color:var(--rose);color:var(--rose)}
+
+/* Loading */
+.loading{text-align:center;padding:3rem;color:var(--text2)}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--rose);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.empty{text-align:center;padding:3rem;color:var(--text2);font-size:.9rem}
+
+/* Reports */
+.report-reason{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.72rem;background:rgba(196,99,90,.12);color:var(--rose);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo"><i class="fa-solid fa-leaf"></i> Novas</div>
+    <div class="login-sub">Admin Dashboard</div>
+    <div class="form-group"><label>Email</label><input type="email" id="adminEmail" placeholder="admin@Novas.com" autocomplete="email"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="adminPass" placeholder="********" autocomplete="current-password"/></div>
+    <div class="err" id="loginErr"></div>
+    <button class="btn-login" onclick="doLogin()">Sign In to Dashboard</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="sidebar">
+    <div class="sidebar-logo"><i class="fa-solid fa-shield"></i> Admin</div>
+    <div class="nav-item active" onclick="showTab('overview')" id="nav-overview"><span class="icon"><i class="fa-solid fa-chart-line"></i></span>Overview</div>
+    <div class="nav-item" onclick="showTab('users')" id="nav-users"><span class="icon"><i class="fa-solid fa-users"></i></span>Users</div>
+    <div class="nav-item" onclick="showTab('reports')" id="nav-reports"><span class="icon"><i class="fa-solid fa-flag"></i></span>Reports</div>
+    <div class="nav-item" onclick="showTab('messages')" id="nav-messages"><span class="icon"><i class="fa-solid fa-comment-dots"></i></span>Messages</div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user" id="adminName">Admin</div>
+      <div class="nav-item logout-item" onclick="doLogout()"><span class="icon"><i class="fa-solid fa-right-from-bracket"></i></span>Logout</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- OVERVIEW -->
+    <div class="tab-page active" id="tab-overview">
+      <div class="page-header"><div class="page-title">Dashboard Overview</div><div class="page-sub">Welcome back! Here's what's happening on Novas today.</div></div>
+      <div class="stats-grid" id="statsGrid"><div class="loading"><div class="spinner"></div>Loading stats...</div></div>
+    </div>
+
+    <!-- USERS -->
+    <div class="tab-page" id="tab-users">
+      <div class="page-header"><div class="page-title">User Management</div><div class="page-sub">Manage all registered members</div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">All Users</span>
+          <div class="card-actions">
+            <input class="search-input" id="userSearch" type="search" placeholder="Search name, email..." oninput="searchUsers()"/>
+            <select class="search-input select-width-sm" id="userFilter" onchange="loadUsers()">
+              <option value="all">All</option>
+              <option value="banned">Banned</option>
+              <option value="verified">Verified</option>
+              <option value="online">Online Now</option>
+              <option value="reported">Reported</option>
+            </select>
+          </div>
+        </div>
+        <div id="usersTable"><div class="loading"><div class="spinner"></div>Loading users...</div></div>
+        <div class="pagination" id="usersPagination"></div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="tab-page" id="tab-reports">
+      <div class="page-header"><div class="page-title">Reports & Safety</div><div class="page-sub">Review member-submitted reports</div></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Pending Reports</span>
+          <div class="card-actions">
+            <select class="search-input select-width-md" id="reportFilter" onchange="reportsPage=1;loadReports()">
+              <option value="pending">Pending</option>
+              <option value="resolved">Resolved</option>
+              <option value="dismissed">Dismissed</option>
+            </select>
+          </div>
+        </div>
+        <div id="reportsTable"><div class="loading"><div class="spinner"></div>Loading reports...</div></div>
+        <div class="pagination" id="reportsPagination"></div>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="tab-page" id="tab-messages">
+      <div class="page-header"><div class="page-title">Recent Messages</div><div class="page-sub">Monitor platform messages</div></div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Latest Messages</span></div>
+        <div id="messagesTable"><div class="loading"><div class="spinner"></div>Loading messages...</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let token = localStorage.getItem('Novas_admin_token');
+let currentPage = 1;
+let searchTimer;
+let reportsPage = 1;
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Auto-login if token exists
+if (token) initDashboard();
+
+async function api(endpoint, options = {}) {
+  const res = await fetch('/api/admin.php' + endpoint, {
+    ...options,
+    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', ...(options.headers||{}) }
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || (data && data.success === false)) {
+    if (res.status === 401) {
+      doLogout();
+      return { success: false, error: 'Session expired' };
+    }
+    return data || { success: false, error: 'Request failed' };
+  }
+  return data;
+}
+
+async function doLogin() {
+  const email = document.getElementById('adminEmail').value;
+  const pass  = document.getElementById('adminPass').value;
+  if (!email || !pass) { document.getElementById('loginErr').textContent = 'Email and password required'; return; }
+
+  let res;
+  try {
+    res = await fetch('/api/auth.php?action=login', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({email, password: pass})
+    }).then(r=>r.json());
+  } catch {
+    document.getElementById('loginErr').textContent = 'Network error. Try again.';
+    return;
+  }
+
+  if (!res.success) { document.getElementById('loginErr').textContent = res.error || 'Login failed'; return; }
+  if (!res.data.user.is_admin) { document.getElementById('loginErr').textContent = 'Admin access required'; return; }
+
+  token = res.data.token;
+  localStorage.setItem('Novas_admin_token', token);
+  document.getElementById('adminName').textContent = res.data.user.first_name + ' (Admin)';
+  initDashboard();
+}
+
+function initDashboard() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'flex';
+  loadAdminProfile();
+  loadStats();
+  loadUsers();
+  loadReports();
+  loadMessages();
+}
+
+async function loadAdminProfile() {
+  try {
+    const res = await fetch('/api/auth.php?action=me', {
+      headers: { 'Authorization': 'Bearer ' + token }
+    }).then(r=>r.json());
+    if (res.success && res.data && res.data.first_name) {
+      document.getElementById('adminName').textContent = res.data.first_name + ' (Admin)';
+    }
+  } catch {}
+}
+
+function doLogout() {
+  localStorage.removeItem('Novas_admin_token');
+  location.reload();
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('nav-' + tab).classList.add('active');
+}
+
+async function loadStats() {
+  const res = await api('?action=stats');
+  if (!res.success) { document.getElementById('statsGrid').innerHTML = '<div class="empty">Failed to load stats</div>'; return; }
+  const d = res.data;
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-val">${d.users.total.toLocaleString()}</div><div class="stat-label">Total Members</div><div class="stat-sub">+${d.users.new_today} today</div></div>
+    <div class="stat-card"><div class="stat-val">${d.users.online.toLocaleString()}</div><div class="stat-label">Online Now</div></div>
+    <div class="stat-card"><div class="stat-val">${d.users.verified.toLocaleString()}</div><div class="stat-label">Verified</div></div>
+    <div class="stat-card"><div class="stat-val">${d.matches.total.toLocaleString()}</div><div class="stat-label">Total Matches</div><div class="stat-sub">+${d.matches.today} today</div></div>
+    <div class="stat-card"><div class="stat-val">${d.messages.total.toLocaleString()}</div><div class="stat-label">Messages Sent</div><div class="stat-sub">+${d.messages.today} today</div></div>
+    <div class="stat-card"><div class="stat-val">${d.swipes.total.toLocaleString()}</div><div class="stat-label">Total Swipes</div><div class="stat-sub">${d.swipes.likes.toLocaleString()} likes</div></div>
+    <div class="stat-card"><div class="stat-val stat-val-warning">${d.reports.pending}</div><div class="stat-label">Pending Reports</div></div>
+    <div class="stat-card"><div class="stat-val stat-val-large">${d.db_size}</div><div class="stat-label">Database Size</div></div>
+  `;
+}
+
+async function loadUsers(page = 1) {
+  currentPage = page;
+  const search = document.getElementById('userSearch')?.value || '';
+  const filter = document.getElementById('userFilter')?.value || 'all';
+  document.getElementById('usersTable').innerHTML = '<div class="loading"><div class="spinner"></div>Loading...</div>';
+
+  const res = await api(`?action=users&page=${page}&search=${encodeURIComponent(search)}&filter=${filter}`);
+  if (!res.success) { document.getElementById('usersTable').innerHTML = '<div class="empty">Failed to load users</div>'; return; }
+
+  const {users, pagination} = res.data;
+  if (!users.length) { document.getElementById('usersTable').innerHTML = '<div class="empty">No users found</div>'; return; }
+
+  document.getElementById('usersTable').innerHTML = `
+    <table class="table">
+      <thead><tr><th>User</th><th>Email</th><th>Country</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+      <tbody>${users.map(u => `
+        <tr>
+          <td><span class="avatar-sm">${escapeHtml((u.first_name||"?")[0])}</span>${escapeHtml(u.first_name)} ${escapeHtml(u.last_name)}</td>
+          <td class="text-muted">${escapeHtml(u.email)}</td>
+          <td>${escapeHtml(u.country || "-")}</td>
+          <td>
+            ${u.is_active ? '<span class="badge badge-active">Active</span>' : '<span class="badge badge-banned">Banned</span>'}
+            ${u.is_verified ? ' <span class="badge badge-verified">Verified</span>' : ''}
+          </td>
+          <td class="text-muted">${new Date(u.created_at).toLocaleDateString()}</td>
+          <td>
+            ${u.is_active
+              ? `<button class="action-btn btn-ban" onclick="banUser(${u.id})">Ban</button>`
+              : `<button class="action-btn btn-resolve" onclick="unbanUser(${u.id})">Unban</button>`}
+            ${!u.is_verified ? `<button class="action-btn btn-verify btn-spaced" onclick="verifyUser(${u.id})">Verify</button>` : ''}
+              <button class="action-btn btn-view btn-spaced" onclick="viewUser(${u.id})">View</button>
+              <button class="action-btn btn-ban btn-spaced" onclick="deleteUser(${u.id})">Delete</button>
+          </td>
+        </tr>`).join('')}</tbody>
+    </table>`;
+
+  const pg = document.getElementById('usersPagination');
+  pg.innerHTML = '';
+  for (let i = 1; i <= pagination.last_page; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'pg-btn' + (i === page ? ' active' : '');
+    btn.textContent = i;
+    btn.onclick = () => loadUsers(i);
+    pg.appendChild(btn);
+  }
+}
+
+function searchUsers() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => loadUsers(1), 400);
+}
+
+async function banUser(id) {
+  if (!confirm('Ban this user?')) return;
+  const res = await api(`?action=ban&id=${id}`, {method:'POST'});
+  if (res.success) loadUsers(currentPage);
+}
+async function unbanUser(id) {
+  const res = await api(`?action=unban&id=${id}`, {method:'POST'});
+  if (res.success) loadUsers(currentPage);
+}
+async function verifyUser(id) {
+  const res = await api(`?action=verify&id=${id}`, {method:'POST'});
+  if (res.success) loadUsers(currentPage);
+}
+
+function viewUser(id) {
+  window.open('profile.html?id=' + id, '_blank');
+}
+
+async function deleteUser(id) {
+  const confirmText = prompt('Type DELETE to permanently remove this user:');
+  if (confirmText !== 'DELETE') return;
+  const res = await api(`?action=delete-user&id=${id}`, {method:'POST'});
+  if (res.success) loadUsers(currentPage);
+}
+
+async function loadReports() {
+  const status = document.getElementById('reportFilter')?.value || 'pending';
+  document.getElementById('reportsTable').innerHTML = '<div class="loading"><div class="spinner"></div>Loading...</div>';
+  const res = await api(`?action=reports&status=${status}&page=${reportsPage}`);
+  if (!res.success || !res.data.reports.length) {
+    document.getElementById('reportsTable').innerHTML = '<div class="empty">No reports found</div>';
+    document.getElementById('reportsPagination').innerHTML = '';
+    return;
+  }
+  document.getElementById('reportsTable').innerHTML = `
+    <table class="table">
+      <thead><tr><th>Reporter</th><th>Reported</th><th>Reason</th><th>Details</th><th>Date</th><th>Actions</th></tr></thead>
+      <tbody>${res.data.reports.map(r => `
+        <tr>
+          <td>${escapeHtml(r.reporter_name)}</td>
+          <td>${escapeHtml(r.reported_name)}</td>
+          <td><span class="report-reason">${escapeHtml(r.reason)}</span></td>
+          <td class="text-muted text-truncate">${escapeHtml(r.details||'-')}</td>
+          <td class="text-muted">${new Date(r.created_at).toLocaleDateString()}</td>
+          <td>
+            <button class="action-btn btn-resolve" onclick="resolveReport(${r.id},'resolved')">Resolve</button>
+            <button class="action-btn btn-view btn-spaced" onclick="resolveReport(${r.id},'dismissed')">Dismiss</button>
+          </td>
+        </tr>`).join('')}</tbody>
+    </table>`;
+
+  const pg = document.getElementById('reportsPagination');
+  pg.innerHTML = '';
+  for (let i = 1; i <= res.data.pagination.last_page; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'pg-btn' + (i === reportsPage ? ' active' : '');
+    btn.textContent = i;
+    btn.onclick = () => { reportsPage = i; loadReports(); };
+    pg.appendChild(btn);
+  }
+}
+
+async function resolveReport(id, status) {
+  await api(`?action=resolve-report&id=${id}`, {method:'POST',body:JSON.stringify({status})});
+  loadReports();
+}
+
+async function loadMessages() {
+  const res = await api('?action=messages&limit=30');
+  if (!res.success || !res.data.messages.length) {
+    document.getElementById('messagesTable').innerHTML = '<div class="empty">No messages yet</div>'; return;
+  }
+  document.getElementById('messagesTable').innerHTML = `
+    <table class="table">
+      <thead><tr><th>From</th><th>Type</th><th>Content</th><th>Date</th></tr></thead>
+      <tbody>${res.data.messages.map(m => `
+        <tr>
+          <td><span class="avatar-sm">${escapeHtml((m.first_name||'?')[0])}</span>${escapeHtml(m.first_name||'')}</td>
+          <td><span class="badge badge-muted">${escapeHtml(m.type)}</span></td>
+          <td class="text-muted text-truncate">${escapeHtml(m.content||'-')}</td>
+          <td class="text-muted">${new Date(m.created_at).toLocaleString()}</td>
+        </tr>`).join('')}</tbody>
+    </table>`;
+}
+
+// Enter key for login
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') doLogin(); });
+</script>
+</body>
+</html>
+
+
+
+
+

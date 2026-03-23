@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Profile Settings - Novas</title>
+<meta name="description" content="Manage your Novas Dating profile settings. Update your information and preferences.">
+<meta name="keywords" content="dating, profile, settings, account, Novas">
+<meta property="og:title" content="Profile Settings - Novas">
+<meta property="og:description" content="Manage your Novas Dating profile settings. Update your information and preferences.">
+<meta property="og:image" content="/images/Novas-logo.png">
+<meta property="og:url" content="/profile.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profile Settings - Novas">
+<meta name="twitter:description" content="Manage your Novas Dating profile settings. Update your information and preferences.">
+<meta name="twitter:image" content="/images/Novas-logo.png">
+<link rel="canonical" href="/profile.html">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --rose:#E8A4A4;--rose-deep:#C97B7B;--blush:#F5D5D5;--blush-light:#FDF0F0;
+  --gold:#D4A96A;--gold-light:#F0D9B5;--text-dark:#2A1A1A;--text-mid:#6B4444;
+  --text-light:#A07070;--white:#FFFFFF;--bg:#FDF8F8;--card-bg:#FFFFFF;
+  --border:rgba(232,164,164,0.3);--shadow:rgba(201,123,123,0.15);
+  --input-bg:#FFF8F8;--input-border:rgba(232,164,164,0.4);
+}
+[data-theme="dark"]{
+  --rose:#E8A4A4;--rose-deep:#C97B7B;--blush:#3D2323;--blush-light:#2A1818;
+  --gold:#D4A96A;--gold-light:#3D2E1A;--text-dark:#F5E8E8;--text-mid:#D4A4A4;
+  --text-light:#A07878;--white:#1E1010;--bg:#1A0F0F;--card-bg:#2A1818;
+  --border:rgba(232,164,164,0.15);--shadow:rgba(0,0,0,0.4);
+  --input-bg:#1E1212;--input-border:rgba(232,164,164,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-dark);min-height:100vh}
+a{text-decoration:none;color:inherit}
+.page{max-width:1100px;margin:0 auto;padding:2.5rem}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--rose-deep);font-weight:600}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border);background:var(--card-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:all 0.2s}
+.theme-toggle:hover{border-color:var(--rose)}
+.card{background:var(--card-bg);border:1.5px solid var(--border);border-radius:20px;padding:2rem;box-shadow:0 6px 30px var(--shadow)}
+.section{margin-bottom:2rem}
+.section h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:0.6rem}
+.section p{color:var(--text-mid);font-size:0.9rem;margin-bottom:1rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1rem}
+.form-group.full{grid-column:span 2}
+label{display:block;font-size:0.8rem;font-weight:600;color:var(--text-mid);margin-bottom:6px;letter-spacing:0.03em;text-transform:uppercase}
+input,select,textarea{
+  width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--input-border);
+  background:var(--input-bg);color:var(--text-dark);font-family:'DM Sans',sans-serif;font-size:0.92rem;outline:none;
+}
+textarea{resize:vertical;min-height:110px}
+.pill-grid{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  padding:7px 16px;border-radius:50px;border:1.5px solid var(--border);background:var(--card-bg);
+  color:var(--text-mid);font-size:0.82rem;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;
+  display:inline-flex;align-items:center;gap:6px
+}
+.pill.selected{background:var(--blush);border-color:var(--rose-deep);color:var(--rose-deep);font-weight:600}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.toggle-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toggle-item{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--card-bg)}
+.toggle-item input{width:auto}
+.actions{display:flex;gap:12px}
+.btn{
+  padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:600;font-size:0.9rem;
+  font-family:'DM Sans',sans-serif;transition:all 0.2s
+}
+.btn.primary{background:linear-gradient(135deg,var(--rose-deep),var(--gold));color:#fff}
+.btn.secondary{background:none;border:1.5px solid var(--border);color:var(--text-mid)}
+.status{margin-top:10px;font-size:0.85rem;color:var(--rose-deep);display:none}
+@media(max-width:900px){.page{padding:1.5rem}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:1}.toggle-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <a href="discover.html" class="logo">Novas</a>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme">Mode</button>
+    </div>
+
+    <div class="card">
+      <form id="profileForm">
+        <div class="section">
+          <h2>Profile Basics</h2>
+          <p>Update your core profile details and bio.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="first_name" required/>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="last_name" required/>
+            </div>
+            <div class="form-group full">
+              <label for="email">Email (read only)</label>
+              <input type="email" id="email" name="email" readonly/>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone"/>
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob"/>
+            </div>
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city"/>
+            </div>
+            <div class="form-group">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="country"/>
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="non_binary">Non-binary</option>
+                <option value="prefer_not_to_say">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="orientation">Orientation</label>
+              <select id="orientation" name="orientation">
+                <option value="straight">Straight</option>
+                <option value="gay">Gay / Lesbian</option>
+                <option value="bisexual">Bisexual</option>
+                <option value="pansexual">Pansexual</option>
+                <option value="asexual">Asexual</option>
+                <option value="prefer_not_to_say">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="education">Education</label>
+              <select id="education" name="education">
+                <option value="">Prefer not to say</option>
+                <option value="high_school">High School</option>
+                <option value="some_college">Some College</option>
+                <option value="bachelors">Bachelor's Degree</option>
+                <option value="masters">Master's Degree</option>
+                <option value="doctorate">PhD / Doctorate</option>
+                <option value="trade">Trade / Vocational</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="religion">Religion</label>
+              <select id="religion" name="religion">
+                <option value="">Prefer not to say</option>
+                <option value="christian">Christian</option>
+                <option value="muslim">Muslim</option>
+                <option value="jewish">Jewish</option>
+                <option value="hindu">Hindu</option>
+                <option value="buddhist">Buddhist</option>
+                <option value="atheist">Atheist</option>
+                <option value="agnostic">Agnostic</option>
+                <option value="spiritual">Spiritual</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="relStatus">Relationship Status</label>
+              <select id="relStatus" name="rel_status">
+                <option value="single">Single</option>
+                <option value="in_a_relationship">In a relationship</option>
+                <option value="married">Married</option>
+                <option value="complicated">It's complicated</option>
+                <option value="prefer_not_to_say">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="bio">Bio</label>
+              <textarea id="bio" name="bio" maxlength="300"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Preferences</h2>
+          <p>Set your discovery preferences and dealbreakers.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="relationshipIntent">Relationship Intent</label>
+              <select id="relationshipIntent" name="relationship_intent">
+                <option value="open">Open to anything</option>
+                <option value="serious">Something serious</option>
+                <option value="slow">Taking it slow</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="interestedIn">Interested In</label>
+              <select id="interestedIn" name="interested_in">
+                <option value="women">Women</option>
+                <option value="men">Men</option>
+                <option value="everyone">Everyone</option>
+                <option value="non_binary">Non-binary</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ageMin">Age Min</label>
+              <input type="number" id="ageMin" name="age_min" min="18" max="99"/>
+            </div>
+            <div class="form-group">
+              <label for="ageMax">Age Max</label>
+              <input type="number" id="ageMax" name="age_max" min="18" max="99"/>
+            </div>
+            <div class="form-group">
+              <label for="maxDistance">Max Distance (km)</label>
+              <input type="number" id="maxDistance" name="max_distance" min="1" max="500"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Looking For</label>
+            <div class="pill-grid" id="lookingForGrid">
+              <label class="pill"><input class="sr-only" type="checkbox" value="Love & Romance"/> Love & Romance</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Friendship"/> Friendship</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Friends with Benefits"/> Friends with Benefits</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Companionship"/> Companionship</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Interests</label>
+            <div class="pill-grid" id="interestsGrid">
+              <label class="pill"><input class="sr-only" type="checkbox" value="Art"/> Art</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Music"/> Music</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Travel"/> Travel</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Cooking"/> Cooking</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Books"/> Books</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Fitness"/> Fitness</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Movies"/> Movies</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Gaming"/> Gaming</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Nature"/> Nature</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Pets"/> Pets</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Dancing"/> Dancing</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Yoga"/> Yoga</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Photography"/> Photography</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Sports"/> Sports</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Theatre"/> Theatre</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Wine & Dine"/> Wine & Dine</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Adventure"/> Adventure</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Singing"/> Singing</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Languages"/> Languages</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Tech"/> Tech</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Dealbreakers</label>
+            <div class="pill-grid" id="dealbreakersGrid">
+              <label class="pill"><input class="sr-only" type="checkbox" value="Smokers"/> Smokers</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Heavy drinkers"/> Heavy drinkers</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Has kids"/> Has kids</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Pet allergies"/> Pet allergies</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Lives far away"/> Lives far away</label>
+              <label class="pill"><input class="sr-only" type="checkbox" value="Workaholics"/> Workaholics</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Personal Attributes</h2>
+          <p>Let others filter by your lifestyle attributes.</p>
+          <div class="toggle-list">
+            <label class="toggle-item"><input type="checkbox" id="smoker"/> I smoke</label>
+            <label class="toggle-item"><input type="checkbox" id="heavyDrinker"/> I am a heavy drinker</label>
+            <label class="toggle-item"><input type="checkbox" id="hasKids"/> I have kids</label>
+            <label class="toggle-item"><input type="checkbox" id="petAllergy"/> I have pet allergies</label>
+            <label class="toggle-item"><input type="checkbox" id="livesFarAway"/> I live far away</label>
+            <label class="toggle-item"><input type="checkbox" id="workaholic"/> I am a workaholic</label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit" id="saveBtn">Save Changes</button>
+          <a class="btn secondary" href="discover.html">Back to Discover</a>
+        </div>
+        <div class="status" id="statusMsg"></div>
+      </form>
+    </div>
+  </div>
+
+<script src="js/api.js"></script>
+<script>
+const form = document.getElementById('profileForm');
+const statusMsg = document.getElementById('statusMsg');
+
+function toggleTheme(){
+  const h=document.documentElement;const b=document.getElementById('themeBtn');
+  h.dataset.theme=h.dataset.theme==='light'?'dark':'light';
+  b.textContent=h.dataset.theme==='dark'?'Light':'Dark';
+  localStorage.setItem('Novas-theme',h.dataset.theme);
+}
+const saved=localStorage.getItem('Novas-theme');
+if(saved){document.documentElement.dataset.theme=saved;document.getElementById('themeBtn').textContent=saved==='dark'?'Light':'Dark'}
+
+function bindPills(containerId){
+  const grid=document.getElementById(containerId);
+  if(!grid) return;
+  grid.addEventListener('click',(e)=>{
+    const label=e.target.closest('.pill');
+    if(!label) return;
+    const input=label.querySelector('input[type=\"checkbox\"]');
+    if(!input) return;
+    input.checked=!input.checked;
+    label.classList.toggle('selected',input.checked);
+  });
+}
+
+function setPillSelections(containerId, values){
+  const grid=document.getElementById(containerId);
+  if(!grid) return;
+  const set = new Set((values || []).map(v=>String(v)));
+  grid.querySelectorAll('.pill').forEach(p=>{
+    const input=p.querySelector('input[type=\"checkbox\"]');
+    if(!input) return;
+    input.checked=set.has(input.value);
+    p.classList.toggle('selected',input.checked);
+  });
+}
+
+function getPillSelections(containerId){
+  const grid=document.getElementById(containerId);
+  if(!grid) return [];
+  return Array.from(grid.querySelectorAll('input[type=\"checkbox\"]:checked')).map(i=>i.value);
+}
+
+async function loadProfile(){
+  if (!NovasAPI.auth.isLoggedIn()) {
+    window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname);
+    return;
+  }
+  const me = await NovasAPI.auth.me();
+  if(!me) return;
+  document.getElementById('firstName').value = me.first_name || '';
+  document.getElementById('lastName').value = me.last_name || '';
+  document.getElementById('email').value = me.email || '';
+  document.getElementById('phone').value = me.phone || '';
+  document.getElementById('dob').value = me.dob || '';
+  document.getElementById('city').value = me.city || '';
+  document.getElementById('country').value = me.country || '';
+  document.getElementById('gender').value = me.gender || 'prefer_not_to_say';
+  document.getElementById('orientation').value = me.orientation || 'straight';
+  document.getElementById('education').value = me.education || '';
+  document.getElementById('religion').value = me.religion || '';
+  document.getElementById('relStatus').value = me.rel_status || 'single';
+  document.getElementById('bio').value = me.bio || '';
+
+  document.getElementById('relationshipIntent').value = me.relationship_intent || 'open';
+  document.getElementById('interestedIn').value = me.interested_in || 'everyone';
+  document.getElementById('ageMin').value = me.age_min || 18;
+  document.getElementById('ageMax').value = me.age_max || 50;
+  document.getElementById('maxDistance').value = me.max_distance || 50;
+
+  setPillSelections('lookingForGrid', me.looking_for || []);
+  setPillSelections('interestsGrid', me.interests || []);
+  setPillSelections('dealbreakersGrid', me.dealbreakers || []);
+
+  document.getElementById('smoker').checked = !!me.smoker;
+  document.getElementById('heavyDrinker').checked = !!me.heavy_drinker;
+  document.getElementById('hasKids').checked = !!me.has_kids;
+  document.getElementById('petAllergy').checked = !!me.pet_allergy;
+  document.getElementById('livesFarAway').checked = !!me.lives_far_away;
+  document.getElementById('workaholic').checked = !!me.workaholic;
+}
+
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  statusMsg.style.display='none';
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  try{
+    const ageMin = parseInt(form.age_min.value || '18',10);
+    const ageMax = parseInt(form.age_max.value || '50',10);
+    if (Number.isNaN(ageMin) || Number.isNaN(ageMax) || ageMin < 18 || ageMax < ageMin) {
+      throw new Error('Please enter a valid age range (18+).');
+    }
+    const payload = {
+      first_name: form.first_name.value.trim(),
+      last_name: form.last_name.value.trim(),
+      phone: form.phone.value.trim(),
+      dob: form.dob.value,
+      city: form.city.value.trim(),
+      country: form.country.value.trim(),
+      gender: form.gender.value,
+      orientation: form.orientation.value,
+      education: form.education.value,
+      religion: form.religion.value,
+      rel_status: form.rel_status.value,
+      bio: form.bio.value.trim(),
+      relationship_intent: form.relationship_intent.value,
+      interested_in: form.interested_in.value,
+      age_min: ageMin,
+      age_max: ageMax,
+      max_distance: parseInt(form.max_distance.value || '50',10),
+      looking_for: getPillSelections('lookingForGrid'),
+      interests: getPillSelections('interestsGrid'),
+      dealbreakers: getPillSelections('dealbreakersGrid'),
+      smoker: document.getElementById('smoker').checked ? 1 : 0,
+      heavy_drinker: document.getElementById('heavyDrinker').checked ? 1 : 0,
+      has_kids: document.getElementById('hasKids').checked ? 1 : 0,
+      pet_allergy: document.getElementById('petAllergy').checked ? 1 : 0,
+      lives_far_away: document.getElementById('livesFarAway').checked ? 1 : 0,
+      workaholic: document.getElementById('workaholic').checked ? 1 : 0
+    };
+
+    await NovasAPI.profile.update(payload);
+    statusMsg.textContent = 'Profile saved successfully.';
+    statusMsg.style.display = 'block';
+  }catch(err){
+    statusMsg.textContent = err.message || 'Failed to save profile.';
+    statusMsg.style.display = 'block';
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'Save Changes';
+  }
+});
+
+bindPills('lookingForGrid');
+bindPills('interestsGrid');
+bindPills('dealbreakersGrid');
+loadProfile();
+</script>
+</body>
+</html>

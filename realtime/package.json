@@ -1,0 +1,14 @@
+{
+  "name": "Novas-realtime",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Novas realtime WebSocket server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

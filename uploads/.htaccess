@@ -1,0 +1,15 @@
+# Disable PHP execution
+php_flag engine off
+
+# Disable script execution
+Options -ExecCGI
+Options -Indexes
+
+# Force dangerous file types to download as text
+AddType text/plain .php .php5 .php7 .php8 .phtml .phar .pl .py .cgi .sh
+
+# Block access to hidden files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Novas Dating — Where Love Blossoms</title>
+<meta name="description" content="Discover meaningful connections with Novas Dating. Join our romantic community where love blossoms naturally.">
+<meta name="keywords" content="dating app, online dating, find love, relationships, romance, matchmaking, singles">
+<meta property="og:title" content="Novas — Where Love Blossoms">
+<meta property="og:description" content="Discover meaningful connections with Novas Dating. Join our romantic community where love blossoms naturally.">
+<meta property="og:image" content="/images/Novas-logo.png">
+<meta property="og:url" content="/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Novas — Where Love Blossoms">
+<meta name="twitter:description" content="Discover meaningful connections with Novas Dating. Join our romantic community where love blossoms naturally.">
+<meta name="twitter:image" content="/images/Novas-logo.png">
+<link rel="canonical" href="/">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<!-- ICON LIBRARY -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{--rose:#E8968E;--rose-deep:#C4635A;--rose-light:#F2BCB8;--blush:#FAE8E6;--blush-mid:#F5D0CC;--gold:#C9924A;--gold-light:#F0D9B5;--cream:#FDF6F4;--text-dark:#1C0F0D;--text-mid:#5C3030;--text-light:#A06A6A;--white:#FFFFFF;--border:rgba(196,99,90,.18);--shadow:rgba(196,99,90,.18);--nav-h:72px}
+[data-theme="dark"]{--rose:#E8968E;--rose-deep:#D4756C;--rose-light:#8C3A35;--blush:#2C1614;--blush-mid:#3A1E1C;--gold:#D4A96A;--gold-light:#3D2E1A;--cream:#160C0B;--text-dark:#F8EDEC;--text-mid:#D4A4A0;--text-light:#8C5A58;--white:#1E0F0E;--border:rgba(232,150,142,.14);--shadow:rgba(0,0,0,.5)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;transition:background .4s,color .4s}
+
+/* BANNER */
+.top-banner{background:linear-gradient(90deg,var(--rose-deep),var(--gold),var(--rose-deep));background-size:200% 100%;animation:bannerShift 5s ease infinite;color:#fff;text-align:center;padding:10px 1rem;font-size:.82rem;font-weight:500;letter-spacing:.02em;position:relative;z-index:1001}
+@keyframes bannerShift{0%,100%{background-position:0%}50%{background-position:100%}}
+.top-banner strong{font-weight:700}
+.top-banner .pill{display:inline-block;background:rgba(255,255,255,.22);padding:2px 10px;border-radius:50px;margin:0 4px;font-weight:600}
+
+/* NAV */
+.nav{position:fixed;top:38px;left:0;right:0;z-index:1000;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 4%;transition:background .3s,box-shadow .3s,top .3s}
+.nav.scrolled{top:0;background:rgba(253,246,244,.94);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 1px 0 var(--border)}
+[data-theme="dark"] .nav.scrolled{background:rgba(22,12,11,.94)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:#fff;text-decoration:none;letter-spacing:.04em;display:flex;align-items:center;gap:8px;transition:color .3s}
+.nav.scrolled .nav-logo{color:var(--rose-deep)}
+.nav-logo .petal{display:inline-block;transition:transform .6s ease}
+.nav-logo:hover .petal{transform:rotate(180deg)}
+.nav-links{display:flex;align-items:center;gap:.2rem}
+.nav-links a{padding:8px 14px;border-radius:50px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.85);text-decoration:none;transition:all .2s;letter-spacing:.01em}
+.nav.scrolled .nav-links a{color:var(--text-mid)}
+.nav-links a:hover{background:rgba(255,255,255,.18);color:#fff}
+.nav.scrolled .nav-links a:hover{background:var(--blush);color:var(--rose-deep)}
+.nav-right{display:flex;align-items:center;gap:.7rem}
+.btn-signin{padding:9px 22px;border-radius:50px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:.85rem;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;text-decoration:none;transition:all .25s;letter-spacing:.01em}
+.btn-signin:hover{background:rgba(255,255,255,.15)}
+.nav.scrolled .btn-signin{border-color:var(--rose-deep);color:var(--rose-deep)}
+.nav.scrolled .btn-signin:hover{background:var(--blush)}
+.btn-join{padding:10px 24px;border-radius:50px;background:#fff;color:var(--rose-deep);border:none;font-size:.85rem;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;text-decoration:none;transition:all .3s;box-shadow:0 4px 20px rgba(0,0,0,.12);letter-spacing:.01em}
+.btn-join:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.nav.scrolled .btn-join{background:linear-gradient(135deg,var(--rose-deep),var(--gold));color:#fff}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;color:#fff}
+.theme-toggle:hover{border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.2)}
+.nav.scrolled .theme-toggle{border-color:var(--border);background:var(--white);color:var(--text-dark)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;background:none;border:none}
+.hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;transition:all .3s;display:block}
+.nav.scrolled .hamburger span{background:var(--text-dark)}
+
+/* DRAWER */
+.drawer{position:fixed;inset:0;z-index:9999;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8rem;transform:translateX(100%);transition:transform .4s cubic-bezier(.77,0,.18,1)}
+.drawer.open{transform:translateX(0)}
+.drawer a{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--text-dark);text-decoration:none;font-weight:300;letter-spacing:.03em}
+.drawer-close{position:absolute;top:22px;right:22px;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--text-dark)}
+.drawer-btns{display:flex;flex-direction:column;gap:12px;width:200px;margin-top:.5rem}
+.drawer-btns .btn-signin{border-color:var(--rose-deep);color:var(--rose-deep);text-align:center}
+.drawer-btns .btn-join{background:linear-gradient(135deg,var(--rose-deep),var(--gold));color:#fff;text-align:center}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(160deg,#1C0F0D 0%,#3D1A18 40%,#5C2A28 70%,#2A120F 100%)}
+.hero::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");background-size:200px;opacity:.4;pointer-events:none;z-index:1}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.blob1{width:600px;height:600px;background:radial-gradient(circle,rgba(196,99,90,.35),transparent 70%);top:-100px;left:-150px;animation:blobFloat 12s ease-in-out infinite}
+.blob2{width:500px;height:500px;background:radial-gradient(circle,rgba(201,146,74,.2),transparent 70%);bottom:-80px;right:-100px;animation:blobFloat 15s ease-in-out infinite reverse}
+.blob3{width:300px;height:300px;background:radial-gradient(circle,rgba(232,150,142,.25),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:blobFloat 9s ease-in-out infinite 3s}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,15px) scale(.97)}}
+
+/* CARDS STRIP */
+.cards-strip{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.cards-row{display:flex;gap:20px;position:absolute;top:50%;transform:translateY(-50%);animation:scrollCards 28s linear infinite;will-change:transform}
+.cards-row-2{animation:scrollCards2 34s linear infinite;top:25%;opacity:.5;transform:translateY(-50%) scale(.85)}
+.cards-row-3{animation:scrollCards 40s linear infinite reverse;top:75%;opacity:.4;transform:translateY(-50%) scale(.75)}
+@keyframes scrollCards{0%{transform:translateY(-50%) translateX(0)}100%{transform:translateY(-50%) translateX(-50%)}}
+@keyframes scrollCards2{0%{transform:translateY(-50%) scale(.85) translateX(-25%)}100%{transform:translateY(-50%) scale(.85) translateX(25%)}}
+.pfc{width:160px;flex-shrink:0;border-radius:20px;overflow:hidden;box-shadow:0 12px 50px rgba(0,0,0,.45);position:relative;border:1px solid rgba(255,255,255,.1)}
+.pfc-img{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative}
+.pfc-img-red{background:linear-gradient(135deg,#5C2830,#8C4840)}
+.pfc-img-blue{background:linear-gradient(135deg,#1C3045,#284560)}
+.pfc-img-purple{background:linear-gradient(135deg,#3C2845,#5C3860)}
+.pfc-img-green{background:linear-gradient(135deg,#1C3820,#284530)}
+.pfc-info{position:absolute;bottom:0;left:0;right:0;padding:10px 12px;background:linear-gradient(transparent,rgba(28,15,13,.88));color:#fff}
+.pfc-name{font-size:.85rem;font-weight:600}
+.pfc-sub{font-size:.7rem;opacity:.75;margin-top:1px}
+.pfc-heart{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+
+/* VIGNETTE */
+.hero-vignette{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at center,rgba(28,15,13,.68) 30%,rgba(28,15,13,.22) 100%);pointer-events:none}
+
+/* HERO CONTENT */
+.hero-content{position:relative;z-index:10;text-align:center;padding:0 1.5rem;max-width:760px;width:100%;pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);padding:6px 18px;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fadeSlideUp .9s ease both}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:300;line-height:1.0;color:#fff;margin-bottom:1.6rem;animation:fadeSlideUp 1s ease .15s both;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--rose-light);font-weight:400}
+.word-Novas{display:inline-block;background:linear-gradient(135deg,var(--rose-light),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,.72);line-height:1.7;max-width:520px;margin:0 auto 2.8rem;animation:fadeSlideUp 1s ease .3s both;font-weight:300}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;pointer-events:all;animation:fadeSlideUp 1s ease .45s both}
+.hero-cta-main{padding:16px 44px;border-radius:50px;background:#fff;color:var(--rose-deep);font-size:1rem;font-weight:700;font-family:'DM Sans',sans-serif;border:none;cursor:pointer;text-decoration:none;transition:all .35s;box-shadow:0 8px 40px rgba(0,0,0,.25);letter-spacing:.01em}
+.hero-cta-main:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 50px rgba(0,0,0,.35)}
+.hero-cta-secondary{padding:15px 36px;border-radius:50px;border:1.5px solid rgba(255,255,255,.45);color:rgba(255,255,255,.9);font-size:1rem;font-weight:500;font-family:'DM Sans',sans-serif;background:transparent;cursor:pointer;text-decoration:none;transition:all .25s;letter-spacing:.01em}
+.hero-cta-secondary:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.7)}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:2.5rem;margin-top:3.5rem;animation:fadeSlideUp 1s ease .6s both;pointer-events:all}
+.h-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:#fff;line-height:1}
+.h-stat-label{font-size:.72rem;color:rgba(255,255,255,.55);margin-top:3px;letter-spacing:.06em;text-transform:uppercase}
+.h-stat-div{width:1px;height:40px;background:rgba(255,255,255,.15)}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.4);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;animation:fadeSlideUp 1.2s ease .8s both}
+.scroll-mouse{width:24px;height:38px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;display:flex;justify-content:center;padding-top:6px}
+.scroll-wheel{width:4px;height:8px;background:rgba(255,255,255,.5);border-radius:2px;animation:scrollW 2s ease infinite}
+@keyframes scrollW{0%,100%{opacity:1;transform:translateY(0)}80%{opacity:0;transform:translateY(10px)}}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+.section-connections{padding:7rem 5%;background:var(--cream)}
+.section-connections .inner,.features-strip .inner,.story-inner-wrap,.hiw-inner,.testi-header,.big-cta .inner{max-width:1100px;margin:0 auto}
+.section-eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.inner-rel{position:relative;z-index:1}
+.container-max{max-width:1100px;margin:0 auto}
+.section-headline{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.6rem);font-weight:300;color:var(--text-dark);line-height:1.15;margin-bottom:1.2rem;max-width:620px}
+.section-headline em{font-style:italic;color:var(--rose-deep)}
+.section-headline-center{text-align:center;margin:0 auto .8rem;max-width:100%}
+.hiw-desc{text-align:center;color:var(--text-mid);font-size:.95rem;max-width:480px;margin:0 auto}
+.section-headline-center2{text-align:center;margin:0 auto;max-width:100%}
+.section-sub{font-size:1rem;color:var(--text-mid);line-height:1.7;max-width:520px;margin-bottom:3.5rem}
+.conn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.conn-card{border-radius:24px;overflow:hidden;position:relative;cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;border:1px solid var(--border)}
+.conn-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px var(--shadow)}
+.conn-card-bg{height:260px;display:flex;align-items:center;justify-content:center;font-size:6rem;position:relative}
+.conn-card-bg-pink{background:linear-gradient(135deg,#F2BCB8,#FAE8E6)}
+.conn-card-bg-green{background:linear-gradient(135deg,#C8E6C9,#E8F5E9)}
+.conn-card-bg-purple{background:linear-gradient(135deg,#D1C4E9,#EDE7F6)}
+.conn-card-bg-orange{background:linear-gradient(135deg,#FFCCBC,#FBE9E7)}
+.conn-card-body{padding:1.5rem;background:var(--white)}
+.conn-card-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem;background:var(--blush)}
+.conn-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--text-dark);margin-bottom:.4rem}
+.conn-desc{font-size:.84rem;color:var(--text-mid);line-height:1.55}
+.conn-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--rose-deep);text-decoration:none;margin-top:1rem;transition:gap .2s}
+.conn-link:hover{gap:10px}
+
+/* FEATURES */
+.features-strip{background:linear-gradient(135deg,#1C0F0D 0%,#3A1815 60%,#2A1210 100%);padding:6rem 5%;position:relative;overflow:hidden}
+.features-strip::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");background-size:180px;opacity:.3;pointer-events:none}
+.fs-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;gap:2rem;flex-wrap:wrap}
+.fs-headline{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;color:#fff;line-height:1.15;max-width:480px}
+.fs-headline em{font-style:italic;color:var(--rose-light)}
+.fs-sub{font-size:.92rem;color:rgba(255,255,255,.55);max-width:340px;line-height:1.7}
+.features-scroll{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.feat-tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:1.8rem 1.5rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:all .3s;position:relative;overflow:hidden}
+.feat-tile::after{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,rgba(232,150,142,.08),transparent);opacity:0;transition:opacity .3s}
+.feat-tile:hover{transform:translateY(-4px);border-color:rgba(232,150,142,.3)}
+.feat-tile:hover::after{opacity:1}
+.feat-tile-icon{font-size:1.8rem;margin-bottom:1.2rem;display:block}
+.feat-tile-name{font-size:.95rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.feat-tile-desc{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.55}
+.feat-badge{display:inline-block;margin-top:.7rem;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:50px;background:rgba(201,146,74,.25);color:var(--gold-light)}
+
+/* STORY */
+.story-section{padding:7rem 5%;background:var(--blush)}
+.story-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.story-media{position:relative}
+.story-big-card{border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#F2BCB8,#F0D9B5);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-size:10rem;box-shadow:0 24px 80px var(--shadow);position:relative}
+.story-float-card{position:absolute;bottom:-20px;right:-20px;background:var(--white);border-radius:20px;padding:16px 20px;box-shadow:0 12px 50px var(--shadow);border:1px solid var(--border);width:200px}
+.sfc-match{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--rose-deep);margin-bottom:4px}
+.sfc-names{font-size:.78rem;color:var(--text-mid)}
+.sfc-pct{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--rose-deep),var(--gold));color:#fff;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:50px;margin-top:8px}
+.story-top-card{position:absolute;top:-16px;left:-16px;background:var(--rose-deep);color:#fff;border-radius:16px;padding:12px 16px;font-size:.78rem;font-weight:600;box-shadow:0 8px 30px rgba(196,99,90,.4);display:flex;align-items:center;gap:8px}
+blockquote{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--text-dark);line-height:1.5;border-left:3px solid var(--rose-deep);padding-left:1.5rem;margin-bottom:1.5rem}
+.bq-author{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.bq-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--rose-light),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.bq-name{font-weight:600;font-size:.88rem;color:var(--text-dark)}
+.bq-loc{font-size:.73rem;color:var(--text-light);margin-top:2px}
+.btn-story{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:50px;background:var(--rose-deep);color:#fff;font-size:.88rem;font-weight:600;font-family:'DM Sans',sans-serif;text-decoration:none;border:none;cursor:pointer;transition:all .3s;box-shadow:0 6px 28px rgba(196,99,90,.35)}
+.btn-story:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(196,99,90,.45)}
+
+/* HOW IT WORKS */
+.hiw-section{padding:7rem 5%;background:var(--cream)}
+.hiw-header{text-align:center;margin-bottom:4rem}
+.hiw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;position:relative}
+.hiw-grid::before{content:'';position:absolute;top:36px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--border),transparent)}
+.hiw-step{text-align:center;padding:0 1.5rem;position:relative}
+.hiw-num{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--rose-deep),var(--gold));color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;box-shadow:0 8px 30px var(--shadow);transition:transform .3s}
+.hiw-step:hover .hiw-num{transform:scale(1.1)}
+.hiw-step-icon{font-size:1.6rem;margin-bottom:.8rem;display:block}
+.hiw-step-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--text-dark);margin-bottom:.5rem}
+.hiw-step-desc{font-size:.84rem;color:var(--text-mid);line-height:1.6}
+
+/* TESTIMONIALS MARQUEE */
+.testi-section{padding:6rem 0;background:var(--blush-mid);overflow:hidden}
+.testi-header{text-align:center;padding:0 5%;margin-bottom:3.5rem}
+.marquee-wrap{display:flex;flex-direction:column;gap:1rem;overflow:hidden}
+.marquee-row{display:flex;gap:1rem;animation:mq 30s linear infinite}
+.marquee-row.rev{animation:mq 35s linear infinite reverse}
+.marquee-row:hover{animation-play-state:paused}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.testi-card{flex-shrink:0;width:320px;background:var(--white);border-radius:20px;padding:1.5rem;border:1px solid var(--border);box-shadow:0 4px 20px var(--shadow)}
+.testi-stars{color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:.8rem}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--text-dark);line-height:1.55;margin-bottom:1.2rem}
+.testi-author{display:flex;align-items:center;gap:10px}
+.t-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.t-avatar-blue{background:linear-gradient(135deg,#D5EBF5,#D5F5E3)}
+.t-avatar-pink{background:linear-gradient(135deg,#F5D5D5,#F0D9B5)}
+.t-avatar-green{background:linear-gradient(135deg,#D5F5EB,#EBD5F5)}
+.t-avatar-yellow{background:linear-gradient(135deg,#F5EBD5,#D5EBF5)}
+.t-avatar-bluepink{background:linear-gradient(135deg,#D5EBF5,#F5D5F0)}
+.t-avatar-purplepink{background:linear-gradient(135deg,#EBD5F5,#F5D5D5)}
+.t-avatar-greenblue{background:linear-gradient(135deg,#D5F5E3,#D5EBF5)}
+.t-name{font-weight:600;font-size:.82rem;color:var(--text-dark)}
+.t-loc{font-size:.7rem;color:var(--text-light);margin-top:1px}
+
+/* BIG CTA */
+.big-cta{background:linear-gradient(160deg,#1C0F0D 0%,#3D1A18 50%,var(--rose-deep) 100%);padding:8rem 5%;text-align:center;position:relative;overflow:hidden}
+.big-cta::before{content:"\f004";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;font-size:28rem;opacity:.03;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;line-height:1}
+.big-cta .inner{position:relative;z-index:1;max-width:680px}
+.big-cta .section-eyebrow{color:var(--rose-light);margin-bottom:1.2rem}
+.big-cta h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:300;color:#fff;line-height:1.1;margin-bottom:1.2rem;letter-spacing:-.01em}
+.big-cta h2 em{font-style:italic;color:var(--rose-light)}
+.big-cta p{font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:3rem;font-weight:300}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn-cta-white{padding:16px 44px;border-radius:50px;background:#fff;color:var(--rose-deep);font-size:1rem;font-weight:700;font-family:'DM Sans',sans-serif;border:none;cursor:pointer;text-decoration:none;transition:all .3s;box-shadow:0 8px 40px rgba(0,0,0,.25)}
+.btn-cta-white:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(0,0,0,.3)}
+.btn-cta-outline{padding:15px 36px;border-radius:50px;border:1.5px solid rgba(255,255,255,.35);color:rgba(255,255,255,.85);font-size:1rem;font-weight:500;font-family:'DM Sans',sans-serif;background:transparent;cursor:pointer;text-decoration:none;transition:all .2s}
+.btn-cta-outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}
+
+/* FOOTER */
+footer{background:#0F0807;color:rgba(255,255,255,.5);padding:5rem 5% 2.5rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--rose);margin-bottom:.8rem;display:flex;align-items:center;gap:8px}
+.footer-tagline{font-size:.85rem;line-height:1.65;opacity:.55;max-width:280px;margin-bottom:1.5rem}
+.footer-socials{display:flex;gap:10px}
+.s-btn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;transition:all .2s;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.1)}
+.s-btn:hover{background:var(--rose-deep);border-color:var(--rose-deep)}
+.footer-col h4{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:1.2rem}
+.footer-col a{display:block;font-size:.82rem;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:.6rem;transition:color .2s}
+.footer-col a:hover{color:var(--rose)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.75rem}
+.footer-bottom a{color:rgba(255,255,255,.35);text-decoration:none;margin-left:1.2rem}
+.footer-bottom a:hover{color:var(--rose)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:1050px){.story-inner{grid-template-columns:1fr;gap:3rem}.story-big-card{max-width:400px;margin:0 auto;font-size:7rem}.footer-top{grid-template-columns:1fr 1fr}.hiw-grid::before{display:none}}
+@media(max-width:768px){.nav-links,.btn-signin,.btn-join{display:none}.hamburger{display:flex}.hero h1{font-size:clamp(2.8rem,10vw,4rem)}.hero-stats{gap:1.5rem}.h-stat-div{height:30px}.cards-row-2,.cards-row-3{display:none}.conn-grid{grid-template-columns:1fr 1fr}.features-scroll{grid-template-columns:1fr 1fr}.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.hero-actions{flex-direction:column;align-items:stretch;gap:.8rem;padding:0 1rem}.hero-cta-main,.hero-cta-secondary{text-align:center}.hero-stats{flex-direction:column;gap:1rem}.h-stat-div{width:40px;height:1px}.conn-grid{grid-template-columns:1fr}.features-scroll{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr}.cta-btns{flex-direction:column;align-items:stretch;padding:0 1rem}.btn-cta-white,.btn-cta-outline{text-align:center}}
+</style>
+</head>
+<body>
+
+<div class="top-banner"><i class="fa-solid fa-bolt"></i> <strong>Launch Offer:</strong> All Premium features are <span class="pill">FREE</span> right now &mdash; No credit card needed</div>
+
+<nav class="nav" id="mainNav">
+  <a href="index.html" class="nav-logo"><span class="petal"><i class="fas fa-rose"></i></span> Novas Dating</a>
+  <div class="nav-links">
+    <a href="#connections">Connections</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="discover.html">Discover</a>
+    <a href="pricing.html">Pricing</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    <a href="login.html" class="btn-signin">Sign In</a>
+    <a href="signup.html" class="btn-join">Create Account</a>
+    <button class="hamburger" onclick="openDrawer()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer">
+  <button class="drawer-close" onclick="closeDrawer()" title="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#connections" onclick="closeDrawer()">Connections</a>
+  <a href="#how-it-works" onclick="closeDrawer()">How It Works</a>
+  <a href="discover.html">Discover</a>
+  <a href="pricing.html">Pricing</a>
+  <div class="drawer-btns">
+    <a href="login.html" class="btn-signin">Sign In</a>
+    <a href="signup.html" class="btn-join">Create Account</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-blob blob3"></div>
+
+  <div class="cards-strip">
+    <div class="cards-row">
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      
+      <!-- Duplicate for seamless loop -->
+  <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      
+    </div>
+    <div class="cards-row cards-row-2">
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      
+      <!-- duplicate -->
+       <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-star"></i></div><div class="pfc-info"><div class="pfc-name">Member</div>< class="pfc-sub">Novas User</ div></ div ></ div >
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      
+    </div>
+    <div class="cards-row cards-row-3">
+       <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <!-- duplicate -->
+ <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-red"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-blue"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-purple"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      <div class="pfc"><div class="pfc-img pfc-img-green"><i class="fa-solid fa-user"></i></div><div class="pfc-heart"><i class="fa-solid fa-heart"></i></div><div class="pfc-info"><div class="pfc-name">Member</div><div class="pfc-sub">Novas User</div></div></div>
+      
+    </div>
+  </div>
+
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><i class="fa-solid fa-leaf"></i> 180+ Countries &middot; 2.4M+ Members</div>
+    <h1>We exist to bring<br/>you closer to <span class="word-Novas">love</span></h1>
+    <p class="hero-sub">Novas Dating connects souls across the globe — for lasting love, genuine friendship, warm companionship, or anything in between.</p>
+    <div class="hero-actions">
+      <a href="signup.html" class="hero-cta-main">Create Free Account <i class="fa-solid fa-leaf"></i></a>
+      <a href="login.html" class="hero-cta-secondary">Already a member? Sign in →</a>
+    </div>
+    <div class="hero-stats">
+     <div class="h-stat-num">Growing</div>
+      <div class="h-stat-label">Community</div>
+
+    <div class="h-stat-num">Global</div>
+    <div class="h-stat-label">Connections</div>
+
+    <div class="h-stat-num">Real</div>
+    <div class="h-stat-label">Matches</div>
+
+    <div class="h-stat-num">Safe</div>
+    <div class="h-stat-label">Platform</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-mouse"><div class="scroll-wheel"></div></div><span>Scroll</span></div>
+</section>
+
+<!-- CONNECTIONS -->
+<section class="section-connections" id="connections">
+  <div class="inner">
+    <div class="reveal"><div class="section-eyebrow">For Every Heart</div><h2 class="section-headline">What are you<br/><em>looking for?</em></h2><p class="section-sub">Novas celebrates every kind of meaningful human connection — without judgment, without labels.</p></div>
+    <div class="conn-grid">
+      <div class="conn-card reveal reveal-delay-1"><div class="conn-card-bg conn-card-bg-pink"><i class="fa-solid fa-heart"></i></div><div class="conn-card-body"><div class="conn-card-icon"><i class="fa-solid fa-heart"></i></div><div class="conn-title">Love & Romance</div><p class="conn-desc">Find your soulmate. Someone who makes your heart race and your world feel whole.</p><a href="signup.html" class="conn-link">Find love →</a></div></div>
+      <div class="conn-card reveal reveal-delay-2"><div class="conn-card-bg conn-card-bg-green"><i class="fa-solid fa-handshake"></i></div><div class="conn-card-body"><div class="conn-card-icon"><i class="fa-solid fa-handshake"></i></div><div class="conn-title">Friendship</div><p class="conn-desc">Real friends who share your values, laugh with you, and show up when it matters.</p><a href="signup.html" class="conn-link">Find friends →</a></div></div>
+      <div class="conn-card reveal reveal-delay-3"><div class="conn-card-bg conn-card-bg-purple"><i class="fa-solid fa-fire"></i></div><div class="conn-card-body"><div class="conn-card-icon"><i class="fa-solid fa-fire"></i></div><div class="conn-title">Friends with Benefits</div><p class="conn-desc">Honest, consensual, and casual. Connection without complications.</p><a href="signup.html" class="conn-link">Explore →</a></div></div>
+      <div class="conn-card reveal reveal-delay-4"><div class="conn-card-bg conn-card-bg-orange"><i class="fa-solid fa-user-group"></i></div><div class="conn-card-body"><div class="conn-card-icon"><i class="fa-solid fa-user-group"></i></div><div class="conn-title">Companionship</div><p class="conn-desc">Warmth, company, and someone to share the quiet moments of life with.</p><a href="signup.html" class="conn-link">Connect →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-strip">
+  <div class="inner inner-rel">
+    <div class="fs-top reveal"><div><div class="section-eyebrow">Built for Real Connection</div><h2 class="fs-headline">Features that make <em>Novas</em> unforgettable</h2></div><p class="fs-sub">Every feature crafted with intention — for safety, joy, and the magic of finding the right person.</p></div>
+    <div class="features-scroll">
+      <div class="feat-tile reveal reveal-delay-1"><span class="feat-tile-icon"><i class="fa-solid fa-brain"></i></span><div class="feat-tile-name">Smart Matching</div><p class="feat-tile-desc">Algorithm learns your personality to serve deeply compatible matches daily.</p><span class="feat-badge">AI-Powered</span></div>
+      <div class="feat-tile reveal reveal-delay-2"><span class="feat-tile-icon"><i class="fa-solid fa-hand-pointer"></i></span><div class="feat-tile-name">Swipe & Discover</div><p class="feat-tile-desc">Smooth swipe UI. Like, super-like, or pass. Undo mistakes instantly.</p></div>
+      <div class="feat-tile reveal reveal-delay-3"><span class="feat-tile-icon"><i class="fa-solid fa-comments"></i></span><div class="feat-tile-name">Rich Messaging</div><p class="feat-tile-desc">GIFs, voice notes, photos, read receipts and real-time typing.</p></div>
+      <div class="feat-tile reveal reveal-delay-4"><span class="feat-tile-icon"><i class="fa-solid fa-gift"></i></span><div class="feat-tile-name">Virtual Gifts</div><p class="feat-tile-desc">Roses, diamonds, butterflies. Show someone they're special.</p><span class="feat-badge">Free Now</span></div>
+      <div class="feat-tile reveal reveal-delay-1"><span class="feat-tile-icon"><i class="fa-solid fa-circle-check"></i></span><div class="feat-tile-name">Verified Profiles</div><p class="feat-tile-desc">Photo + ID verification. Every match is real and authentic.</p><span class="feat-badge">Safety</span></div>
+      <div class="feat-tile reveal reveal-delay-2"><span class="feat-tile-icon"><i class="fa-solid fa-eye"></i></span><div class="feat-tile-name">See Who Liked You</div><p class="feat-tile-desc">See your full admirer list. Match in a single tap.</p><span class="feat-badge">Free Now</span></div>
+      <div class="feat-tile reveal reveal-delay-3"><span class="feat-tile-icon"><i class="fa-solid fa-globe"></i></span><div class="feat-tile-name">Passport Mode</div><p class="feat-tile-desc">Swipe in any city worldwide before you even land.</p><span class="feat-badge">Global</span></div>
+      <div class="feat-tile reveal reveal-delay-4"><span class="feat-tile-icon"><i class="fa-solid fa-video"></i></span><div class="feat-tile-name">Video Stories</div><p class="feat-tile-desc">30-second clips. Show your laugh, your voice, your real self.</p></div>
+      <div class="feat-tile reveal reveal-delay-1"><span class="feat-tile-icon"><i class="fa-solid fa-rocket"></i></span><div class="feat-tile-name">Profile Boost</div><p class="feat-tile-desc">10x more views for 30 min. Be the first profile people see.</p><span class="feat-badge">Free Now</span></div>
+      <div class="feat-tile reveal reveal-delay-2"><span class="feat-tile-icon"><i class="fa-solid fa-user-secret"></i></span><div class="feat-tile-name">Incognito Mode</div><p class="feat-tile-desc">Browse privately. Only people you like can see you.</p></div>
+      <div class="feat-tile reveal reveal-delay-3"><span class="feat-tile-icon"><i class="fa-solid fa-snowflake"></i></span><div class="feat-tile-name">Ice Breakers</div><p class="feat-tile-desc">AI conversation starters tailored to your shared interests.</p></div>
+      <div class="feat-tile reveal reveal-delay-4"><span class="feat-tile-icon"><i class="fa-solid fa-shield-halved"></i></span><div class="feat-tile-name">Safety Center</div><p class="feat-tile-desc">Block, report, share location with a trusted contact.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section" id="story">
+  <div class="container-max">
+    <div class="story-inner">
+      <div class="story-media reveal">
+        <div class="story-big-card"><i class="fa-solid fa-heart"></i></div>
+        <div class="story-top-card"><i class="fa-solid fa-heart"></i> New Match!</div>
+        <div class="story-float-card"><div class="sfc-match">It's a Match!</div><div class="sfc-names">You & Sophia both liked each other</div><div class="sfc-pct"><i class="fa-solid fa-star"></i> 97% Compatible</div></div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="section-eyebrow">Real Love Stories</div>
+        <h2 class="section-headline">48,000+ couples found<br/><em>each other</em> on Novas</h2>
+        <blockquote>"We matched on a Tuesday. By Friday we were on the phone for 6 hours. Six months later, I proposed at the Eiffel Tower."</blockquote>
+        <div class="bq-author">
+          <div class="bq-avatar"><i class="fa-solid fa-user"></i></div>
+          <div><div class="bq-name">Novas Couple</div><div class="bq-loc">Matched on Novas</div></div>
+        </div>
+        <a href="signup.html" class="btn-story">Start your story <i class="fa-solid fa-leaf"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw-section" id="how-it-works">
+  <div class="hiw-inner">
+    <div class="hiw-header reveal">
+      <div class="section-eyebrow">Simple & Beautiful</div>
+      <h2 class="section-headline section-headline-center">How <em>Novas</em> works</h2>
+      <p class="hiw-desc">Four steps to your next meaningful connection</p>
+    </div>
+    <div class="hiw-grid">
+      <div class="hiw-step reveal reveal-delay-1"><div class="hiw-num">1</div><span class="hiw-step-icon"><i class="fa-solid fa-id-card"></i></span><div class="hiw-step-title">Create Your Profile</div><p class="hiw-step-desc">Build a rich profile with photos, videos, interests, and what you're really looking for.</p></div>
+      <div class="hiw-step reveal reveal-delay-2"><div class="hiw-num">2</div><span class="hiw-step-icon"><i class="fa-solid fa-magnifying-glass"></i></span><div class="hiw-step-title">Get Smart Matches</div><p class="hiw-step-desc">Our AI learns your preferences and curates compatible matches from across the globe.</p></div>
+      <div class="hiw-step reveal reveal-delay-3"><div class="hiw-num">3</div><span class="hiw-step-icon"><i class="fa-solid fa-comments"></i></span><div class="hiw-step-title">Connect & Chat</div><p class="hiw-step-desc">Swipe, send gifts, and start meaningful conversations with your matches.</p></div>
+      <div class="hiw-step reveal reveal-delay-4"><div class="hiw-num">4</div><span class="hiw-step-icon"><i class="fa-solid fa-leaf"></i></span><div class="hiw-step-title">Let Love Novas</div><p class="hiw-step-desc">Meet, connect, and build something beautiful with the person who was waiting for you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="testi-header reveal">
+    <div class="section-eyebrow">Real People, Real Stories</div>
+    <h2 class="section-headline section-headline-center2">What Novas <em>members</em> say</h2>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-row">
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"I never thought I'd find someone who shares my passion for travel and photography. Novas helped me connect with my soulmate."</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">London <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Found my perfect match on Novas. The platform is easy to use and the matching algorithm is spot on!"</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">United State <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"I've been on other dating platforms, but none compare to Novas. The quality of matches is exceptional."</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">France <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Novas is the best dating app I've ever used. The interface is intuitive and the matching algorithm is impressive."</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Lisbon <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Never thought I'd find someone who loves hiking AND baking. My Novas match does both."</p><div class="testi-author"><div class="t-avatar t-avatar-pink"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Emma L.</div><div class="t-loc">Vancouver <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Created my profile and within a week, I had my first meaningful conversation. Novas is a game-changer!"</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">South Africa <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Friendship first, romance second. Novas helped me find genuine connections."</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Lagos <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <!-- duplicate -->
+     <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"I never thought I'd find someone who shares my passion for travel and photography. Novas helped me connect with my soulmate."</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">London <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Found my perfect match on Novas. The platform is easy to use and the matching algorithm is spot on!"</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">United State <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"I've been on other dating platforms, but none compare to Novas. The quality of matches is exceptional."</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">France <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Novas is the best dating app I've ever used. The interface is intuitive and the matching algorithm is impressive."</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Lisbon <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Never thought I'd find someone who loves hiking AND baking. My Novas match does both."</p><div class="testi-author"><div class="t-avatar t-avatar-pink"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Emma L.</div><div class="t-loc">Vancouver <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Created my profile and within a week, I had my first meaningful conversation. Novas is a game-changer!"</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">South Africa <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Friendship first, romance second. Novas helped me find genuine connections."</p><div class="testi-author"><div class="t-avatar t-avatar-blue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Lagos <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      </div>
+    <div class="marquee-row rev">
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Never thought I'd find someone who loves hiking AND baking. My Novas match does both."</p><div class="testi-author"><div class="t-avatar t-avatar-pink"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Vancouver <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Ice breakers feature is genius. Never ran out of things to say. We talked every night."</p><div class="testi-author"><div class="t-avatar t-avatar-green"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Cape Town <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"I'm 52 and found the most genuine companion. We explore the city together every weekend."</p><div class="testi-author"><div class="t-avatar t-avatar-yellow"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Lagos <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Matched in Berlin via Passport Mode. I moved there 8 months later. Best decision ever."</p><div class="testi-author"><div class="t-avatar t-avatar-bluepink"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Lisbon <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"She sent a virtual rose first chat. Now we send real roses. Novas is where it started."</p><div class="testi-author"><div class="t-avatar t-avatar-purplepink"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Cairo <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"The FWB filter was honest and respectful. Met someone great. No drama, just vibes."</p><div class="testi-author"><div class="t-avatar t-avatar-greenblue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Barcelona <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <!-- duplicate -->
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Never thought I'd find someone who loves hiking AND baking. My Novas match does both."</p><div class="testi-author"><div class="t-avatar t-avatar-pink"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Vancouver <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Ice breakers feature is genius. Never ran out of things to say. We talked every night."</p><div class="testi-author"><div class="t-avatar t-avatar-green"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Cape Town <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"I'm 52 and found the most genuine companion. We explore the city together every weekend."</p><div class="testi-author"><div class="t-avatar t-avatar-yellow"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Lagos <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"Matched in Berlin via Passport Mode. I moved there 8 months later. Best decision ever."</p><div class="testi-author"><div class="t-avatar t-avatar-bluepink"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Lisbon <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"She sent a virtual rose first chat. Now we send real roses. Novas is where it started."</p><div class="testi-author"><div class="t-avatar t-avatar-purplepink"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Cairo <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="testi-quote">"The FWB filter was honest and respectful. Met someone great. No drama, just vibes."</p><div class="testi-author"><div class="t-avatar t-avatar-greenblue"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Novas Member</div><div class="t-loc">Barcelona <i class="fa-solid fa-location-dot"></i></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG CTA -->
+<section class="big-cta">
+  <div class="inner">
+    <div class="section-eyebrow reveal">Your Story Starts Today</div>
+    <h2 class="reveal reveal-delay-1">Ready to let your<br/>heart <em>Novas?</em></h2>
+    <p class="reveal reveal-delay-2">Join 2.4 million people already finding love, friendship, and joy on Novas. All premium features free right now.</p>
+    <div class="cta-btns reveal reveal-delay-3">
+      <a href="signup.html" class="btn-cta-white">Create Free Account <i class="fa-solid fa-leaf"></i></a>
+      <a href="login.html" class="btn-cta-outline">Already a member? Sign in →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo"><i class="fa-solid fa-leaf"></i> Novas Dating</div>
+      <p class="footer-tagline">Where every heart finds its home. Connecting souls across 180+ countries since 2024.</p>
+      <div class="footer-socials"><a href="#" class="s-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" class="s-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" class="s-btn" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a><a href="#" class="s-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="#" class="s-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></div>
+    </div>
+    <div class="footer-col"><h4>Discover</h4><a href="discover.html">Browse Matches</a><a href="discover.html">Near Me</a><a href="discover.html">Worldwide</a><a href="#">Success Stories</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="#">About Novas</a><a href="#">Blog</a><a href="#">Press</a><a href="#">Careers</a><a href="#">Contact</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Safety Center</a><a href="#">Community Rules</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Settings</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 Novas Inc. All rights reserved. Made with <i class="fa-solid fa-heart"></i> for love and friendship seekers everywhere around the world.</span>
+    <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Accessibility</a></div>
+  </div>
+</footer>
+
+<script>
+// NAV scroll
+const nav=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)});
+
+// THEME
+function toggleTheme(){
+  const h=document.documentElement,b=document.getElementById('themeBtn');
+  const dark=h.dataset.theme==='dark';
+  h.dataset.theme=dark?'light':'dark';
+  b.innerHTML=dark?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';
+  localStorage.setItem('Novas-theme',h.dataset.theme);
+}
+const saved=localStorage.getItem('Novas-theme');
+if(saved){document.documentElement.dataset.theme=saved;document.getElementById('themeBtn').innerHTML=saved==='dark'?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'}
+
+// DRAWER
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.body.style.overflow='hidden'}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.body.style.overflow=''}
+
+// SCROLL REVEAL
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
+
+
+

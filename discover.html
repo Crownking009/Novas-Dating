@@ -1,0 +1,1224 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Discover - Novas Dating</title>
+<meta name="description" content="Discover new matches and potential partners on Novas Dating. Browse profiles and find your connection.">
+<meta name="keywords" content="dating, discover, matches, profiles, Novas">
+<meta property="og:title" content="Discover - Novas">
+<meta property="og:description" content="Discover new matches and potential partners on Novas Dating. Browse profiles and find your connection.">
+<meta property="og:image" content="/images/Novas-logo.png">
+<meta property="og:url" content="/discover.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discover - Novas">
+<meta name="twitter:description" content="Discover new matches and potential partners on Novas Dating. Browse profiles and find your connection.">
+<meta name="twitter:image" content="/images/Novas-logo.png">
+<link rel="canonical" href="/discover.html">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --rose:#E8A4A4;--rose-deep:#C97B7B;--blush:#F5D5D5;--blush-light:#FDF0F0;
+  --gold:#D4A96A;--gold-light:#F0D9B5;--text-dark:#2A1A1A;--text-mid:#6B4444;
+  --text-light:#A07070;--bg:#FDF8F8;--card-bg:#FFFFFF;
+  --border:rgba(232,164,164,0.3);--shadow:rgba(201,123,123,0.15);
+  --sidebar-bg:#FFFFFF;--nav-bg:rgba(253,248,248,0.95);
+  --bottom-nav-height:64px;
+}
+[data-theme="dark"]{
+  --rose:#E8A4A4;--rose-deep:#C97B7B;--blush:#3D2323;--blush-light:#2A1818;
+  --gold:#D4A96A;--gold-light:#3D2E1A;--text-dark:#F5E8E8;--text-mid:#D4A4A4;
+  --text-light:#A07878;--bg:#1A0F0F;--card-bg:#2A1818;
+  --border:rgba(232,164,164,0.15);--shadow:rgba(0,0,0,0.4);
+  --sidebar-bg:#2A1818;--nav-bg:rgba(26,15,15,0.97);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-dark);overflow-x:hidden}
+
+/* ─── TOP NAV ─── */
+nav{
+  position:sticky;top:0;z-index:999;
+  background:var(--nav-bg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;
+  color:var(--rose-deep);text-decoration:none;display:flex;align-items:center;gap:6px;
+  flex-shrink:0;
+}
+/* Desktop nav tabs — hidden on mobile */
+.nav-tabs{display:flex;gap:0}
+.nav-tab{
+  padding:8px 16px;border-radius:10px;cursor:pointer;font-size:0.83rem;font-weight:500;
+  color:var(--text-mid);transition:all 0.2s;border:none;background:none;
+  font-family:'DM Sans',sans-serif;text-decoration:none;display:flex;align-items:center;gap:5px;
+  white-space:nowrap;
+}
+.nav-tab:hover,.nav-tab.active{background:var(--blush);color:var(--rose-deep)}
+.nav-right{display:flex;align-items:center;gap:6px}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);
+  background:var(--card-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:0.95rem;transition:all 0.2s;text-decoration:none;position:relative;color:var(--text-dark);
+  flex-shrink:0;
+}
+.icon-btn:hover{border-color:var(--rose)}
+.badge{
+  position:absolute;top:-2px;right:-2px;width:16px;height:16px;
+  background:var(--rose-deep);border-radius:50%;font-size:0.6rem;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.badge.hidden{display:none}
+.avatar-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  font-size:0.9rem;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:2px solid var(--rose-deep);color:#fff;text-decoration:none;flex-shrink:0;
+}
+
+/* Mobile filter/activity toggle buttons in nav */
+.mobile-panel-btn{
+  display:none;
+  width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);
+  background:var(--card-bg);cursor:pointer;align-items:center;justify-content:center;
+  font-size:0.95rem;color:var(--text-dark);flex-shrink:0;
+}
+
+/* ─── AUTH BANNER ─── */
+.auth-banner{
+  display:none;background:var(--blush);border:1px solid var(--border);
+  color:var(--rose-deep);padding:10px 14px;border-radius:12px;
+  margin:10px 16px;font-size:0.85rem;font-weight:600;
+  align-items:center;justify-content:space-between;gap:12px;
+}
+.auth-banner.show{display:flex}
+.auth-login-btn{
+  background:linear-gradient(135deg,var(--rose-deep),var(--gold));
+  color:#fff;padding:6px 12px;border-radius:10px;text-decoration:none;
+  font-size:0.82rem;font-weight:700;white-space:nowrap;
+}
+
+/* ─── APP LAYOUT ─── */
+.app-layout{
+  display:grid;
+  grid-template-columns:280px 1fr 320px;
+  min-height:calc(100vh - 56px);
+}
+
+/* ─── SIDEBAR LEFT ─── */
+.sidebar-left{
+  border-right:1px solid var(--border);background:var(--sidebar-bg);
+  padding:1.5rem;overflow-y:auto;
+  height:calc(100vh - 56px);position:sticky;top:56px;
+}
+.sidebar-section{margin-bottom:2rem}
+.sidebar-title{
+  font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text-light);margin-bottom:1rem;
+}
+.sidebar-title-alt{margin:1.5rem 0 1rem}
+.filter-group{margin-bottom:1.2rem}
+.filter-label{
+  font-size:0.8rem;font-weight:600;color:var(--text-mid);margin-bottom:6px;
+  display:flex;justify-content:space-between;
+}
+.filter-label span{font-weight:400;color:var(--rose-deep)}
+input[type=range]{width:100%;accent-color:var(--rose-deep);cursor:pointer}
+.range-values{display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-light);margin-top:3px}
+.checkbox-group{display:flex;flex-direction:column;gap:8px}
+.checkbox-item{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.85rem;color:var(--text-mid)}
+.checkbox-item input[type=checkbox]{accent-color:var(--rose-deep);width:14px;height:14px;cursor:pointer}
+.tag-filter-grid{display:flex;flex-wrap:wrap;gap:6px}
+.tag-filter{
+  padding:5px 12px;border-radius:50px;border:1.5px solid var(--border);
+  font-size:0.75rem;cursor:pointer;transition:all 0.2s;
+  background:var(--bg);color:var(--text-mid);font-family:'DM Sans',sans-serif;
+}
+.tag-filter.on{background:var(--blush);border-color:var(--rose-deep);color:var(--rose-deep);font-weight:600}
+.apply-btn{
+  width:100%;padding:10px;border-radius:10px;
+  background:linear-gradient(135deg,var(--rose-deep),var(--gold));
+  color:#fff;border:none;cursor:pointer;font-size:0.85rem;font-weight:600;
+  font-family:'DM Sans',sans-serif;transition:all 0.2s;margin-top:0.5rem;
+}
+.apply-btn:hover{opacity:0.9}
+.reset-btn{
+  width:100%;padding:9px;border-radius:10px;background:none;
+  border:1.5px solid var(--border);color:var(--text-mid);cursor:pointer;
+  font-size:0.82rem;font-family:'DM Sans',sans-serif;margin-top:0.5rem;transition:all 0.2s;
+}
+.reset-btn:hover{border-color:var(--rose)}
+
+/* ─── MAIN CONTENT ─── */
+.main-content{
+  padding:1.5rem;overflow-y:auto;
+  height:calc(100vh - 56px);
+}
+.view-toggle{
+  display:flex;gap:8px;margin-bottom:1.2rem;align-items:center;flex-wrap:wrap;
+}
+.view-toggle h2{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--text-dark);flex:1;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.toggle-btns{display:flex;gap:4px;background:var(--blush);border-radius:10px;padding:3px}
+.toggle-btn{
+  padding:7px 14px;border-radius:8px;border:none;background:none;cursor:pointer;
+  font-size:0.85rem;font-family:'DM Sans',sans-serif;color:var(--text-mid);transition:all 0.2s;
+}
+.toggle-btn.active{
+  background:var(--card-bg);color:var(--rose-deep);font-weight:600;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.sort-select{
+  padding:7px 12px;border-radius:10px;border:1.5px solid var(--border);
+  background:var(--card-bg);color:var(--text-dark);font-size:0.82rem;
+  font-family:'DM Sans',sans-serif;cursor:pointer;outline:none;
+}
+
+/* ─── SWIPE VIEW ─── */
+.swipe-view{display:flex;flex-direction:column;align-items:center;padding:1rem 0}
+.swipe-stack{position:relative;width:340px;height:520px;margin:0 auto}
+.swipe-card{
+  position:absolute;width:100%;height:100%;border-radius:28px;overflow:hidden;
+  box-shadow:0 20px 60px var(--shadow);cursor:grab;
+  background:linear-gradient(180deg,transparent 40%,rgba(42,26,26,0.9) 100%);
+  transition:transform 0.1s;-webkit-user-select:none;user-select:none;
+}
+.swipe-card.stack-1{transform:scale(0.96) translateY(10px);z-index:1}
+.swipe-card.stack-2{transform:scale(0.92) translateY(20px);z-index:0}
+.swipe-card.stack-0{z-index:2}
+.swipe-card-bg{position:absolute;inset:0;overflow:hidden;background:var(--card-bg)}
+.swipe-card-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.swipe-card-info{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;color:#fff}
+.swipe-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600}
+.swipe-meta{font-size:0.85rem;opacity:0.85;margin-top:2px}
+.swipe-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.swipe-tag{background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:50px;font-size:0.72rem;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.swipe-bio{font-size:0.8rem;opacity:0.85;margin-top:8px;line-height:1.4}
+.swipe-match-pct{
+  position:absolute;top:16px;right:16px;
+  background:linear-gradient(135deg,var(--rose-deep),var(--gold));
+  color:#fff;padding:5px 12px;border-radius:50px;font-size:0.78rem;font-weight:700;
+  display:flex;align-items:center;gap:4px;
+}
+.like-stamp{
+  position:absolute;top:30px;left:20px;border:4px solid #4CAF50;color:#4CAF50;
+  padding:6px 16px;border-radius:8px;font-size:1.5rem;font-weight:900;
+  transform:rotate(-20deg);display:none;letter-spacing:2px;
+}
+.nope-stamp{
+  position:absolute;top:30px;right:20px;border:4px solid #E84A4A;color:#E84A4A;
+  padding:6px 16px;border-radius:8px;font-size:1.5rem;font-weight:900;
+  transform:rotate(20deg);display:none;letter-spacing:2px;
+}
+.swipe-actions{display:flex;align-items:center;justify-content:center;gap:1.4rem;margin-top:1.8rem}
+.swipe-btn{
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:3px;
+  font-weight:700;cursor:pointer;border:none;
+  transition:transform 0.2s, box-shadow 0.2s;
+  font-family:'DM Sans',sans-serif;
+  position:relative;
+}
+.swipe-btn i{pointer-events:none}
+.swipe-btn span{font-size:0.58rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;opacity:0.85;line-height:1;pointer-events:none}
+
+/* NOPE */
+.swipe-btn.nope{
+  width:62px;height:62px;font-size:1.35rem;
+  background:#fff;color:#E84A4A;
+  border:2px solid rgba(232,74,74,0.35);
+  box-shadow:0 4px 16px rgba(232,74,74,0.15);
+}
+.swipe-btn.nope span{color:#E84A4A}
+[data-theme="dark"] .swipe-btn.nope{background:#2A1818;border-color:rgba(232,74,74,0.4)}
+
+/* SUPERLIKE */
+.swipe-btn.superlike{
+  width:50px;height:50px;font-size:1.1rem;
+  background:#fff;color:#4A90E2;
+  border:2px solid rgba(74,144,226,0.35);
+  box-shadow:0 4px 14px rgba(74,144,226,0.15);
+}
+.swipe-btn.superlike span{color:#4A90E2}
+[data-theme="dark"] .swipe-btn.superlike{background:#2A1818;border-color:rgba(74,144,226,0.4)}
+
+/* LIKE */
+.swipe-btn.like{
+  width:68px;height:68px;font-size:1.5rem;
+  background:linear-gradient(135deg,var(--rose-deep),var(--gold));
+  color:#fff;border:none;
+  box-shadow:0 6px 24px rgba(201,123,123,0.45);
+}
+.swipe-btn.like span{color:rgba(255,255,255,0.9)}
+
+/* BOOST */
+.swipe-btn.boost{
+  width:50px;height:50px;font-size:1.1rem;
+  background:#fff;color:var(--gold);
+  border:2px solid rgba(212,169,106,0.35);
+  box-shadow:0 4px 14px rgba(212,169,106,0.18);
+}
+.swipe-btn.boost span{color:var(--gold)}
+[data-theme="dark"] .swipe-btn.boost{background:#2A1818;border-color:rgba(212,169,106,0.45)}
+
+.swipe-btn:hover{transform:scale(1.13);box-shadow:0 8px 28px rgba(201,123,123,0.3)}
+.swipe-btn.like:hover{box-shadow:0 10px 32px rgba(201,123,123,0.55)}
+.swipe-btn:active{transform:scale(0.95)}
+
+.swipe-tip{font-size:0.78rem;color:var(--text-light);text-align:center;margin-top:1rem}
+/* ─── GRID VIEW ─── */
+.grid-view{display:none}
+.profiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem}
+.profile-grid-card{
+  border-radius:20px;background:var(--card-bg);border:1px solid var(--border);
+  overflow:hidden;box-shadow:0 4px 20px var(--shadow);transition:transform 0.3s;cursor:pointer;
+}
+.profile-grid-card:hover{transform:translateY(-5px)}
+.grid-card-img{
+  height:240px;display:flex;align-items:center;justify-content:center;
+  position:relative;background:linear-gradient(135deg,var(--blush),var(--gold-light));
+}
+.grid-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.grid-online{
+  position:absolute;top:10px;right:10px;width:10px;height:10px;
+  background:#4CAF50;border-radius:50%;border:2px solid var(--card-bg);box-shadow:0 0 6px #4CAF50;
+}
+.grid-match-badge{
+  position:absolute;bottom:10px;left:10px;
+  background:linear-gradient(135deg,var(--rose-deep),var(--gold));
+  color:#fff;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:50px;
+}
+.grid-card-body{padding:14px}
+.grid-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--text-dark)}
+.grid-meta{font-size:0.75rem;color:var(--text-light);margin-top:2px}
+.grid-bio{font-size:0.75rem;color:var(--text-mid);margin-top:8px;line-height:1.4}
+.grid-actions{display:flex;gap:8px;padding:0 14px 14px}
+.grid-action{
+  flex:1;padding:8px;border-radius:10px;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;font-size:1rem;transition:all 0.2s;font-family:'DM Sans',sans-serif;
+}
+.grid-action.like-btn{background:linear-gradient(135deg,var(--rose-deep),var(--gold));border:none;color:#fff}
+.grid-action:hover{transform:scale(1.05)}
+.verified-badge{
+  display:inline-flex;align-items:center;gap:3px;font-size:0.68rem;
+  background:rgba(76,175,80,0.15);color:#4CAF50;
+  padding:2px 7px;border-radius:50px;font-weight:600;margin-top:4px;
+}
+
+/* ─── SIDEBAR RIGHT ─── */
+.sidebar-right{
+  border-left:1px solid var(--border);background:var(--sidebar-bg);
+  padding:1.5rem;overflow-y:auto;
+  height:calc(100vh - 56px);position:sticky;top:56px;
+}
+.match-alert{
+  background:linear-gradient(135deg,var(--blush),var(--gold-light));
+  border:1px solid var(--border);border-radius:16px;padding:16px;
+  margin-bottom:1.5rem;text-align:center;
+}
+.match-alert-emoji{font-size:2rem;margin-bottom:6px}
+.match-alert-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--rose-deep);font-weight:600}
+.match-alert-sub{font-size:0.78rem;color:var(--text-mid);margin-top:3px}
+.match-btn{
+  width:100%;padding:9px;background:linear-gradient(135deg,var(--rose-deep),var(--gold));
+  color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:0.83rem;font-weight:600;
+  font-family:'DM Sans',sans-serif;margin-top:10px;transition:all 0.2s;
+}
+.match-btn:hover{opacity:0.9}
+.mini-profiles{display:flex;flex-direction:column;gap:10px}
+.mini-profile{
+  display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;
+  border:1px solid var(--border);background:var(--bg);cursor:pointer;transition:all 0.2s;
+}
+.mini-profile:hover{border-color:var(--rose);background:var(--blush)}
+.mini-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;position:relative}
+.mini-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.mini-info{flex:1;min-width:0}
+.mini-name{font-weight:600;font-size:0.85rem;color:var(--text-dark)}
+.mini-sub{font-size:0.72rem;color:var(--text-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-pct{
+  font-size:0.72rem;font-weight:700;color:var(--rose-deep);
+  background:var(--blush);padding:2px 8px;border-radius:50px;flex-shrink:0;
+}
+.activity-feed{display:flex;flex-direction:column;gap:8px;margin-top:0.5rem}
+.activity-item{
+  display:flex;align-items:center;gap:10px;padding:10px;
+  border-radius:12px;background:var(--blush-light);border:1px solid var(--border);
+}
+.activity-icon{font-size:1.2rem;flex-shrink:0}
+.activity-text{font-size:0.78rem;color:var(--text-mid);line-height:1.4}
+.activity-time{font-size:0.68rem;color:var(--text-light);flex-shrink:0}
+.boost-card{
+  background:linear-gradient(135deg,var(--rose-deep),var(--gold));
+  border-radius:16px;padding:16px;text-align:center;margin-top:1rem;
+}
+.boost-card p{color:rgba(255,255,255,0.85);font-size:0.8rem;margin:6px 0}
+.boost-title{color:#fff;font-size:0.85rem;font-weight:700}
+.boost-btn{
+  width:100%;padding:9px;background:#fff;color:var(--rose-deep);border:none;border-radius:10px;
+  cursor:pointer;font-size:0.83rem;font-weight:700;font-family:'DM Sans',sans-serif;margin-top:8px;
+}
+
+/* ─── LIKE OVERLAY ─── */
+.like-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(42,26,26,0.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  padding:16px;
+}
+.like-overlay.show{display:flex}
+.like-popup{
+  background:var(--card-bg);border-radius:28px;padding:3rem 2.5rem;
+  text-align:center;max-width:360px;width:100%;
+  box-shadow:0 30px 100px rgba(0,0,0,0.4);
+}
+.like-popup-emoji{font-size:4rem;display:block;margin-bottom:1rem;animation:pulse 1s ease infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.like-popup h2{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--rose-deep);margin-bottom:0.5rem}
+.like-popup p{font-size:0.9rem;color:var(--text-mid);margin-bottom:2rem}
+.popup-btns{display:flex;gap:12px}
+.popup-btn{
+  flex:1;padding:12px;border-radius:14px;border:none;cursor:pointer;
+  font-size:0.9rem;font-weight:600;font-family:'DM Sans',sans-serif;transition:all 0.2s;
+}
+.popup-btn.primary{background:linear-gradient(135deg,var(--rose-deep),var(--gold));color:#fff}
+.popup-btn.secondary{background:var(--blush);color:var(--rose-deep)}
+.popup-btn:hover{transform:scale(1.03)}
+.empty-state{padding:2rem 1rem;text-align:center;color:var(--text-light);font-size:0.85rem}
+
+/* ─── MOBILE DRAWERS (filter + activity) ─── */
+.drawer-overlay{
+  position:fixed;inset:0;z-index:1100;background:rgba(42,26,26,0.5);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none;
+}
+.drawer-overlay.show{display:block}
+.drawer{
+  position:fixed;z-index:1200;background:var(--sidebar-bg);
+  overflow-y:auto;transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+/* Filter drawer — slides from left */
+.drawer-left{
+  top:0;left:0;bottom:0;width:min(320px, 90vw);
+  transform:translateX(-100%);padding:0;
+  border-right:1px solid var(--border);
+}
+@media(max-width:768px){
+  .drawer-left{ top:52px; }
+}
+.drawer-left.open{transform:translateX(0)}
+/* Activity drawer — slides from right */
+.drawer-right{
+  top:0;right:0;bottom:0;width:min(320px, 92vw);
+  transform:translateX(100%);padding:0;
+  border-left:1px solid var(--border);
+}
+@media(max-width:768px){
+  .drawer-right{ top:52px; }
+}
+.drawer-right.open{transform:translateX(0)}
+.drawer-header{
+  position:sticky;top:0;background:var(--sidebar-bg);z-index:1;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--border);
+}
+.drawer-header-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--rose-deep);
+}
+.drawer-close{
+  width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);
+  background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;color:var(--text-mid);
+}
+.drawer-body{padding:20px}
+
+/* ─── BOTTOM NAV (mobile only, hidden on desktop) ─── */
+.bottom-nav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:1000;
+  background:var(--nav-bg);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  height:var(--bottom-nav-height);
+  padding-bottom:env(safe-area-inset-bottom,0);
+}
+.bottom-nav-inner{
+  display:flex;align-items:center;justify-content:space-around;
+  height:var(--bottom-nav-height);
+}
+.bottom-nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  text-decoration:none;color:var(--text-light);font-size:0.62rem;font-weight:500;
+  padding:6px 12px;border-radius:12px;transition:color 0.2s;
+  position:relative;min-width:48px;cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;
+}
+.bottom-nav-item i{font-size:1.2rem}
+.bottom-nav-item.active{color:var(--rose-deep)}
+.bottom-nav-item .bn-badge{
+  position:absolute;top:4px;right:8px;width:14px;height:14px;
+  background:var(--rose-deep);border-radius:50%;font-size:0.55rem;color:#fff;
+  display:none;align-items:center;justify-content:center;font-weight:700;border:2px solid var(--nav-bg);
+}
+.bottom-nav-item .bn-badge.show{display:flex}
+
+/* ─── RESPONSIVE ─── */
+
+/* Tablet: hide right sidebar, keep left */
+@media(max-width:1024px){
+  .app-layout{grid-template-columns:260px 1fr}
+  .sidebar-right{display:none}
+}
+
+/* Mobile: single column, show bottom nav, show mobile drawer buttons */
+@media(max-width:768px){
+  nav{height:52px;padding:0 12px}
+  .logo{font-size:1.35rem}
+  .nav-tabs{display:none}
+  .mobile-panel-btn{display:flex}
+
+  .app-layout{
+    grid-template-columns:1fr;
+    min-height:calc(100vh - 52px);
+  }
+  .sidebar-left{display:none}
+  .sidebar-right{display:none}
+
+  .main-content{
+    height:auto;min-height:calc(100vh - 52px - var(--bottom-nav-height));
+    padding:12px 12px calc(var(--bottom-nav-height) + 12px);
+    overflow-y:visible;
+  }
+
+  .view-toggle{gap:6px;margin-bottom:1rem}
+  .view-toggle h2{font-size:1.2rem}
+  .toggle-btn{padding:6px 10px;font-size:0.8rem}
+  .sort-select{font-size:0.78rem;padding:6px 10px}
+
+  .swipe-view{padding:0.5rem 0}
+  .swipe-stack{
+    width:min(340px, calc(100vw - 24px));
+    height:min(520px, calc(100vw - 24px) * 1.45);
+  }
+  .swipe-name{font-size:1.5rem}
+  .swipe-actions{gap:0.9rem;margin-top:1rem}
+  .swipe-btn.nope{width:56px;height:56px;font-size:1.2rem}
+  .swipe-btn.like{width:62px;height:62px;font-size:1.35rem}
+  .swipe-btn.superlike,.swipe-btn.boost{width:46px;height:46px;font-size:1rem}
+  .swipe-btn span{font-size:0.55rem}
+  .swipe-tip{font-size:0.72rem;margin-top:0.8rem}
+
+  .profiles-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid-card-img{height:180px}
+  .grid-card-body{padding:10px}
+  .grid-actions{padding:0 10px 10px;gap:6px}
+  .grid-action{padding:7px;font-size:0.85rem}
+
+  .bottom-nav{display:block}
+
+  .auth-banner{margin:8px 12px;font-size:0.8rem}
+}
+
+@media(max-width:380px){
+  .swipe-stack{height:min(460px, calc(100vw - 20px) * 1.5)}
+  .profiles-grid{grid-template-columns:1fr}
+  .swipe-actions{gap:0.7rem}
+  .swipe-btn.nope{width:50px;height:50px;font-size:1.1rem}
+  .swipe-btn.like{width:56px;height:56px;font-size:1.25rem}
+  .swipe-btn.superlike,.swipe-btn.boost{width:42px;height:42px;font-size:0.95rem}
+  .swipe-btn span{display:none}
+  .like-popup{padding:2rem 1.5rem}
+  .like-popup h2{font-size:1.6rem}
+  .popup-btns{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── TOP NAV ─── -->
+<nav>
+<a href="index.html" class="logo"><i class="fa-solid fa-leaf"></i> Novas Dating</a>
+
+  <!-- Desktop tabs -->
+  <div class="nav-tabs">
+    <a href="discover.html" class="nav-tab active"><i class="fa-solid fa-sparkles"></i> Discover</a>
+    <a href="matches.html" class="nav-tab"><i class="fa-solid fa-heart"></i> Matches</a>
+    <a href="messages.html" class="nav-tab"><i class="fa-solid fa-comments"></i> Messages</a>
+    <a href="profile.html" class="nav-tab"><i class="fa-solid fa-user"></i> Profile</a>
+  </div>
+
+  <div class="nav-right">
+    <!-- Mobile: filter + activity drawer triggers -->
+    <button class="mobile-panel-btn" id="mobileFilterBtn" onclick="openDrawer('filter')" title="Filters">
+      <i class="fa-solid fa-sliders"></i>
+    </button>
+    <button class="mobile-panel-btn" id="mobileActivityBtn" onclick="openDrawer('activity')" title="Activity">
+      <i class="fa-solid fa-heart"></i>
+    </button>
+
+    <!-- Desktop icon buttons -->
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    <a href="messages.html" class="icon-btn" title="Messages"><i class="fa-solid fa-comments"></i><span class="badge hidden" id="msgBadge"></span></a>
+    <a href="notifications.html" class="icon-btn" title="Notifications"><i class="fa-solid fa-bell"></i><span class="badge hidden" id="notifBadge"></span></a>
+    <a href="profile.html" class="avatar-btn" title="Profile"><i class="fa-solid fa-user"></i></a>
+  </div>
+</nav>
+
+<div class="auth-banner" id="authBanner">
+  Please sign in to load real matches.
+  <a href="login.html" class="auth-login-btn">Sign In</a>
+</div>
+
+<!-- ─── LIKE OVERLAY ─── -->
+<div class="like-overlay" id="likeOverlay">
+  <div class="like-popup">
+    <span class="like-popup-emoji"><i class="fa-solid fa-heart"></i></span>
+    <h2>It's a Match!</h2>
+    <p id="matchText">You and this member liked each other. Start a conversation!</p>
+    <div class="popup-btns">
+      <button class="popup-btn secondary" onclick="closeOverlay()">Keep Swiping</button>
+      <button class="popup-btn primary" onclick="goChat()"><i class="fa-solid fa-comments"></i> Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── DRAWER OVERLAY ─── -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeAllDrawers()"></div>
+
+<!-- ─── FILTER DRAWER (mobile) ─── -->
+<div class="drawer drawer-left" id="filterDrawer">
+  <div class="drawer-header">
+    <span class="drawer-header-title"><i class="fa-solid fa-sliders"></i> Filters</span>
+    <button class="drawer-close" onclick="closeAllDrawers()" title="Close drawer"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="drawer-body" id="filterDrawerBody">
+    <!-- Populated by JS from sidebar content -->
+  </div>
+</div>
+
+<!-- ─── ACTIVITY DRAWER (mobile) ─── -->
+<div class="drawer drawer-right" id="activityDrawer">
+  <div class="drawer-header">
+    <span class="drawer-header-title"><i class="fa-solid fa-heart"></i> Likes & Activity</span>
+    <button class="drawer-close" onclick="closeAllDrawers()" title="Close drawer"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="drawer-body" id="activityDrawerBody">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- ─── MAIN APP LAYOUT ─── -->
+<div class="app-layout">
+
+  <!-- LEFT SIDEBAR (desktop) -->
+  <aside class="sidebar-left" id="desktopFilterSidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title"><i class="fa-solid fa-magnifying-glass"></i> Filter Matches</div>
+      <div class="filter-group">
+        <div class="filter-label">Age Range <span id="ageVal">22 - 38</span></div>
+        <input type="range" min="18" max="80" value="22" oninput="updateAge(this,'min')" aria-label="Minimum age"/>
+        <input type="range" min="18" max="80" value="38" oninput="updateAge(this,'max')" aria-label="Maximum age"/>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Distance <span id="distVal">50 km</span></div>
+        <input type="range" min="1" max="200" value="50" oninput="document.getElementById('distVal').textContent=this.value+' km'" aria-label="Maximum distance"/>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Looking For</div>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" checked/> <i class="fa-solid fa-heart"></i> Love &amp; Romance</label>
+        <label class="checkbox-item"><input type="checkbox" checked/> <i class="fa-solid fa-handshake"></i> Friendship</label>
+        <label class="checkbox-item"><input type="checkbox"/> <i class="fa-solid fa-fire"></i> Friends w/ Benefits</label>
+        <label class="checkbox-item"><input type="checkbox" checked/> <i class="fa-solid fa-user-group"></i> Companionship</label>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Interested In</div>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" checked/> <i class="fa-solid fa-user"></i> Women</label>
+        <label class="checkbox-item"><input type="checkbox" checked/> <i class="fa-solid fa-user"></i> Men</label>
+        <label class="checkbox-item"><input type="checkbox"/> <i class="fa-solid fa-transgender"></i> Non-binary</label>
+        <label class="checkbox-item"><input type="checkbox"/> <i class="fa-solid fa-wand-magic-sparkles"></i> Everyone</label>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Interests</div>
+      <div class="tag-filter-grid">
+        <span class="tag-filter on" onclick="this.classList.toggle('on')"><i class="fa-solid fa-palette"></i> Art</span>
+        <span class="tag-filter on" onclick="this.classList.toggle('on')"><i class="fa-solid fa-plane"></i> Travel</span>
+        <span class="tag-filter" onclick="this.classList.toggle('on')"><i class="fa-solid fa-music"></i> Music</span>
+        <span class="tag-filter" onclick="this.classList.toggle('on')"><i class="fa-solid fa-dumbbell"></i> Fitness</span>
+        <span class="tag-filter" onclick="this.classList.toggle('on')"><i class="fa-solid fa-utensils"></i> Food</span>
+        <span class="tag-filter on" onclick="this.classList.toggle('on')"><i class="fa-solid fa-book"></i> Books</span>
+        <span class="tag-filter" onclick="this.classList.toggle('on')"><i class="fa-solid fa-gamepad"></i> Gaming</span>
+        <span class="tag-filter" onclick="this.classList.toggle('on')"><i class="fa-solid fa-paw"></i> Pets</span>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">More Filters</div>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" checked/> <i class="fa-solid fa-circle-check"></i> Verified only</label>
+        <label class="checkbox-item"><input type="checkbox"/> <i class="fa-solid fa-circle"></i> Online now</label>
+        <label class="checkbox-item"><input type="checkbox"/> <i class="fa-solid fa-user-plus"></i> New members</label>
+        <label class="checkbox-item"><input type="checkbox"/> <i class="fa-solid fa-ban"></i> No dealbreakers</label>
+      </div>
+    </div>
+    <button class="apply-btn" onclick="applyFilters()">Apply Filters</button>
+    <button class="reset-btn" onclick="resetFilters()">Reset All</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="view-toggle">
+      <h2>Discover Matches <i class="fa-solid fa-leaf"></i></h2>
+      <div class="toggle-btns">
+        <button class="toggle-btn active" id="swipeBtn" onclick="switchView('swipe')"><i class="fa-solid fa-sparkles"></i> Swipe</button>
+        <button class="toggle-btn" id="gridBtn" onclick="switchView('grid')">⊞ Browse</button>
+      </div>
+      <select class="sort-select" aria-label="Sort matches">
+        <option>Best Match</option>
+        <option>Newest First</option>
+        <option>Active Recently</option>
+        <option>Near Me</option>
+      </select>
+    </div>
+
+    <!-- SWIPE VIEW -->
+    <div class="swipe-view" id="swipeView">
+      <div class="swipe-stack" id="swipeStack"></div>
+      <div class="swipe-actions">
+        <button class="swipe-btn nope" onclick="swipeLeft()" title="Pass"><i class="fa-solid fa-xmark"></i><span></span>Pass</span></button>
+        <button class="swipe-btn back" title="Back"><i class="fa-solid fa-rotate-left"></i></button>
+        <button class="swipe-btn superlike" onclick="superLike()" title="Super Like"><i class="fa-solid fa-star"></i><span>Super</span></button>
+        <button class="swipe-btn like" onclick="swipeRight()" title="Like"><i class="fa-solid fa-heart"></i><span>Like</span></button>
+        <button class="swipe-btn boost" onclick="boostProfile()" title="Boost"><i class="fa-solid fa-bolt"></i><span>Boost</span></button>
+      </div>
+      <div class="swipe-tip">Swipe right to like · Left to pass · Tap ★ to super like</div>
+    </div>
+
+    <!-- GRID VIEW -->
+    <div class="grid-view" id="gridView">
+      <div class="profiles-grid" id="profilesGrid"></div>
+    </div>
+  </main>
+
+  <!-- RIGHT SIDEBAR (desktop / tablet) -->
+  <aside class="sidebar-right" id="desktopActivitySidebar">
+    <div class="match-alert">
+      <div class="match-alert-emoji"><i class="fa-solid fa-heart"></i></div>
+      <div class="match-alert-title">New Matches!</div>
+      <div class="match-alert-sub" id="matchAlertSub">Loading your likes...</div>
+      <button class="match-btn" onclick="location.href='matches.html'">View Matches →</button>
+    </div>
+    <div class="sidebar-title">
+      Who Liked You <i class="fa-solid fa-wand-magic-sparkles"></i>
+    </div>
+    <div class="mini-profiles" id="likesList"></div>
+    <div class="sidebar-title sidebar-title-alt">
+      Live Activity <i class="fa-solid fa-globe"></i>
+    </div>
+    <div class="activity-feed" id="activityFeed"></div>
+    <div class="boost-card">
+      <div class="boost-title"><i class="fa-solid fa-bolt"></i> Boost Your Profile</div>
+      <p>Get seen by 10x more people for 30 minutes</p>
+      <span class="free-badge">FREE</span>
+      <button class="boost-btn" onclick="boostProfile()">Boost Now - FREE</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ─── BOTTOM NAV (mobile) ─── -->
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <div class="bottom-nav-inner">
+    <a href="discover.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-sparkles"></i>
+      <span>Discover</span>
+    </a>
+    <a href="matches.html" class="bottom-nav-item">
+      <i class="fa-solid fa-heart"></i>
+      <span>Matches</span>
+    </a>
+    <a href="messages.html" class="bottom-nav-item">
+      <i class="fa-solid fa-comments"></i>
+      <span>Messages</span>
+      <span class="bn-badge" id="bnMsgBadge"></span>
+    </a>
+    <a href="profile.html" class="bottom-nav-item">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+const API = {
+  discover: '/api/discover.php',
+  swipe: '/api/match.php?action=swipe',
+  likes: '/api/match.php?action=likes',
+  notifications: '/api/user.php?action=notifications',
+  boost: '/api/profile.php?action=boost',
+  updateProfile: '/api/profile.php?action=update',
+  profile: '/api/profile.php?action=get'
+};
+
+function getToken(){ return localStorage.getItem('token') || ''; }
+
+function showAuthBanner(show){
+  const el = document.getElementById('authBanner');
+  if(!el) return;
+  if(show) el.classList.add('show');
+  else el.classList.remove('show');
+}
+
+function authHeaders(){
+  const t = getToken();
+  return t ? {'Authorization':'Bearer '+t} : {};
+}
+
+async function apiGet(url){
+  try {
+    const res = await fetch(url, {headers: authHeaders()});
+    if(res.status===401){ showAuthBanner(true); return null; }
+    if(!res.ok){ console.warn(`API ${url} failed: ${res.status}`); return null; }
+    return await res.json();
+  } catch(e){ console.error('API parse error:', e, url); return null; }
+}
+
+async function apiPost(url, data){
+  try {
+    const body = new URLSearchParams(data);
+    const res = await fetch(url, {
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded', ...authHeaders()},
+      body
+    });
+    if(!res.ok){ console.warn(`API POST ${url} failed: ${res.status}`); return null; }
+    return await res.json();
+  } catch(e){ console.error('API POST parse error:', e, url); return null; }
+}
+
+let profiles = [], currentIndex = 0, swipeX = 0, startX = 0, isDragging = false;
+
+function escapeHtml(str){
+  return String(str ?? '').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]));
+}
+function avatarUrl(p){ return p && p.avatar ? p.avatar : '/uploads/default-avatar.png'; }
+function distanceLabel(p){
+  return (p && p.distance_km !== null && p.distance_km !== undefined) ? `${p.distance_km} km` : 'Nearby';
+}
+function locationLabel(p){
+  return [p?.city, p?.country].filter(Boolean).join(', ');
+}
+function timeAgo(ts){
+  if(!ts) return '';
+  const d = new Date(ts.replace(' ', 'T'));
+  const diff = Math.max(0, Date.now() - d.getTime());
+  const mins = Math.floor(diff/60000);
+  if(mins < 60) return `${mins}m`;
+  const hrs = Math.floor(mins/60);
+  if(hrs < 24) return `${hrs}h`;
+  return `${Math.floor(hrs/24)}d`;
+}
+function isOnline(p){
+  if(!p?.last_seen) return false;
+  return Date.now() - new Date(p.last_seen.replace(' ','T')).getTime() < 300000;
+}
+function setBadge(id, count){
+  const el = document.getElementById(id);
+  if(!el) return;
+  if(count > 0){ el.textContent = count; el.classList.remove('hidden'); }
+  else { el.textContent = ''; el.classList.add('hidden'); }
+}
+
+/* ─── DRAWER ─── */
+function openDrawer(type){
+  document.getElementById('drawerOverlay').classList.add('show');
+  if(type === 'filter'){
+    syncFilterDrawer();
+    document.getElementById('filterDrawer').classList.add('open');
+  } else {
+    syncActivityDrawer();
+    document.getElementById('activityDrawer').classList.add('open');
+  }
+  document.body.style.overflow = 'hidden';
+}
+function closeAllDrawers(){
+  document.getElementById('drawerOverlay').classList.remove('show');
+  document.getElementById('filterDrawer').classList.remove('open');
+  document.getElementById('activityDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function syncFilterDrawer(){
+  const body = document.getElementById('filterDrawerBody');
+  const source = document.getElementById('desktopFilterSidebar');
+  body.innerHTML = source.innerHTML;
+  // Re-attach range listeners
+  const ranges = body.querySelectorAll('input[type=range]');
+  if(ranges[0]) ranges[0].oninput = function(){ updateAge(this,'min'); };
+  if(ranges[1]) ranges[1].oninput = function(){ updateAge(this,'max'); };
+  if(ranges[2]) ranges[2].oninput = function(){
+    document.getElementById('distVal').textContent = this.value + ' km';
+  };
+  // Re-attach tag filter toggles
+  body.querySelectorAll('.tag-filter').forEach(t => {
+    t.onclick = function(){ this.classList.toggle('on'); };
+  });
+  // Re-attach buttons
+  const applyBtn = body.querySelector('.apply-btn');
+  if(applyBtn) applyBtn.onclick = function(){ applyFilters(); closeAllDrawers(); };
+  const resetBtn = body.querySelector('.reset-btn');
+  if(resetBtn) resetBtn.onclick = function(){ resetFilters(); };
+}
+
+function syncActivityDrawer(){
+  const body = document.getElementById('activityDrawerBody');
+  const source = document.getElementById('desktopActivitySidebar');
+  body.innerHTML = source.innerHTML;
+  // Re-attach match button
+  const matchBtn = body.querySelector('.match-btn');
+  if(matchBtn) matchBtn.onclick = () => { location.href = 'matches.html'; };
+  const boostBtn = body.querySelector('.boost-btn');
+  if(boostBtn) boostBtn.onclick = boostProfile;
+}
+
+/* ─── SWIPE STACK ─── */
+function renderSwipeStack(){
+  const stack = document.getElementById('swipeStack');
+  if(!stack) return;
+  stack.innerHTML = '';
+  const slice = profiles.slice(currentIndex, currentIndex + 3);
+  if(!slice.length){
+    stack.innerHTML = '<div class="empty-state">No more profiles right now. Check back soon.</div>';
+    return;
+  }
+  const cards = slice.map((p,i) => {
+    const name = escapeHtml(p.name || [p.first_name, p.last_name].filter(Boolean).join(' '));
+    const age = p.age ? `, ${p.age}` : '';
+    const location = escapeHtml(locationLabel(p));
+    const meta = [location, distanceLabel(p) + ' away'].filter(Boolean).join(' · ');
+    const verified = p.is_verified ? '<span class="verified-badge">Verified</span>' : '';
+    const bio = p.bio ? `<div class="swipe-bio">${escapeHtml(p.bio)}</div>` : '';
+    const stamps = i===0 ? '<div class="like-stamp" id="likeStamp">LIKE</div><div class="nope-stamp" id="nopeStamp">NOPE</div>' : '';
+    return `
+      <div class="swipe-card stack-${i}" data-user-id="${p.id}">
+        <div class="swipe-card-bg"><img src="${escapeHtml(avatarUrl(p))}" alt="${name}" loading="lazy"></div>
+        <div class="swipe-match-pct">${escapeHtml(distanceLabel(p))}</div>
+        ${stamps}
+        <div class="swipe-card-info">
+          <div class="swipe-name">${name}${age} ${verified}</div>
+          <div class="swipe-meta">${meta}</div>
+          ${bio}
+        </div>
+      </div>`;
+  }).join('');
+  stack.innerHTML = cards;
+  bindSwipeHandlers();
+}
+
+function renderGrid(){
+  const g = document.getElementById('profilesGrid');
+  if(!g) return;
+  if(!profiles.length){ g.innerHTML = '<div class="empty-state">No profiles to show yet.</div>'; return; }
+  g.innerHTML = profiles.map(p => {
+    const name = escapeHtml(p.name || [p.first_name, p.last_name].filter(Boolean).join(' '));
+    const location = escapeHtml(locationLabel(p));
+    const meta = [p.age ? p.age : null, location].filter(Boolean).join(' · ');
+    const verified = p.is_verified ? '<div class="verified-badge">Verified</div>' : '';
+    const bio = p.bio ? `<div class="grid-bio">${escapeHtml(p.bio)}</div>` : '';
+    return `
+      <div class="profile-grid-card" onclick="openProfile(${p.id})">
+        <div class="grid-card-img">
+          <img src="${escapeHtml(avatarUrl(p))}" alt="${name}" loading="lazy">
+          ${isOnline(p)?'<div class="grid-online"></div>':''}
+          <div class="grid-match-badge">${escapeHtml(distanceLabel(p))}</div>
+        </div>
+        <div class="grid-card-body">
+          <div class="grid-name">${name}</div>
+          ${verified}
+          <div class="grid-meta">${meta}</div>
+          ${bio}
+        </div>
+        <div class="grid-actions">
+          <button class="grid-action" onclick="event.stopPropagation();sendSwipe('pass',${p.id})">Pass</button>
+          <button class="grid-action" onclick="event.stopPropagation();location.href='messages.html'">Msg</button>
+          <button class="grid-action like-btn" onclick="event.stopPropagation();sendSwipe('like',${p.id})">Like</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function bindSwipeHandlers(){
+  const card = document.querySelector('.swipe-card.stack-0');
+  if(!card) return;
+  const likeStamp = document.getElementById('likeStamp');
+  const nopeStamp = document.getElementById('nopeStamp');
+
+  const onMove = (clientX) => {
+    if(!isDragging) return;
+    swipeX = clientX - startX;
+    card.style.transform = `translateX(${swipeX}px) rotate(${swipeX/20}deg)`;
+    if(likeStamp) likeStamp.style.display = swipeX > 30 ? 'block' : 'none';
+    if(nopeStamp) nopeStamp.style.display = swipeX < -30 ? 'block' : 'none';
+  };
+
+  card.addEventListener('mousedown', e => { startX = e.clientX; isDragging = true; });
+  card.addEventListener('touchstart', e => { startX = e.touches[0].clientX; isDragging = true; }, {passive:true});
+
+  document.addEventListener('mousemove', e => onMove(e.clientX));
+  document.addEventListener('mouseup', () => { if(!isDragging) return; isDragging = false; finalizeSwipe(); });
+  document.addEventListener('touchmove', e => { if(isDragging) onMove(e.touches[0].clientX); }, {passive:true});
+  document.addEventListener('touchend', () => { if(!isDragging) return; isDragging = false; finalizeSwipe(); });
+}
+
+function finalizeSwipe(){
+  const card = document.querySelector('.swipe-card.stack-0');
+  if(!card){ swipeX = 0; return; }
+  if(swipeX > 80) swipeRight();
+  else if(swipeX < -80) swipeLeft();
+  else {
+    card.style.transform = '';
+    const likeStamp = document.getElementById('likeStamp');
+    const nopeStamp = document.getElementById('nopeStamp');
+    if(likeStamp) likeStamp.style.display = 'none';
+    if(nopeStamp) nopeStamp.style.display = 'none';
+  }
+  swipeX = 0;
+}
+
+async function sendSwipe(direction, explicitId=null){
+  const p = explicitId ? profiles.find(x=>x.id===explicitId) : profiles[currentIndex];
+  if(!p) return;
+  const res = await apiPost(API.swipe, {user_id:p.id, direction});
+  if(res?.success && res?.data?.matched) showMatch(p.name || p.first_name);
+  profiles = profiles.filter(x=>x.id !== p.id);
+  if(!explicitId) renderSwipeStack();
+  renderGrid();
+  loadLikes();
+}
+
+function swipeRight(){
+  const card = document.querySelector('.swipe-card.stack-0');
+  if(card){ card.style.transform='translateX(150%) rotate(30deg)'; card.style.opacity='0'; }
+  sendSwipe('like');
+}
+function swipeLeft(){
+  const card = document.querySelector('.swipe-card.stack-0');
+  if(card){ card.style.transform='translateX(-150%) rotate(-30deg)'; card.style.opacity='0'; }
+  sendSwipe('pass');
+}
+function superLike(){
+  const card = document.querySelector('.swipe-card.stack-0');
+  if(card){ card.style.transform='translateY(-150%)'; card.style.opacity='0'; }
+  sendSwipe('superlike');
+}
+function showMatch(name){
+  const text = document.getElementById('matchText');
+  if(text) text.innerHTML = `You and <strong>${escapeHtml(name)}</strong> liked each other. Start a conversation!`;
+  document.getElementById('likeOverlay').classList.add('show');
+}
+function closeOverlay(){ document.getElementById('likeOverlay').classList.remove('show'); }
+function goChat(){ closeOverlay(); location.href='messages.html'; }
+function openProfile(id){ location.href=`profile.html?id=${id}`; }
+
+let ageMin=22, ageMax=38;
+function updateAge(el, type){
+  if(type==='min') ageMin = parseInt(el.value, 10);
+  else ageMax = parseInt(el.value, 10);
+  if(ageMin > ageMax){ if(type==='min') ageMax=ageMin; else ageMin=ageMax; }
+  document.getElementById('ageVal').textContent = `${ageMin} - ${ageMax}`;
+}
+
+function extractLabelKey(label){ return label.replace(/[^a-zA-Z ]/g,'').trim().toLowerCase(); }
+function getSectionByTitle(title){
+  return Array.from(document.querySelectorAll('.sidebar-section'))
+    .find(s=>s.querySelector('.sidebar-title')?.textContent.includes(title));
+}
+function collectLookingFor(){
+  const section = getSectionByTitle('Looking For');
+  if(!section) return [];
+  const values = [];
+  section.querySelectorAll('label.checkbox-item').forEach(lbl=>{
+    const input = lbl.querySelector('input');
+    if(!input || !input.checked) return;
+    const key = extractLabelKey(lbl.textContent);
+    if(key.includes('love')) values.push('love');
+    else if(key.includes('friendship')) values.push('friendship');
+    else if(key.includes('benefits')) values.push('fwb');
+    else if(key.includes('companionship')) values.push('companionship'); // was broken in original: key.includes('<i ...>')
+  });
+  return values;
+}
+function collectInterestedIn(){
+  const section = getSectionByTitle('Interested In');
+  if(!section) return 'everyone';
+  const selected = [];
+  section.querySelectorAll('label.checkbox-item').forEach(lbl=>{
+    const input = lbl.querySelector('input');
+    if(!input || !input.checked) return;
+    const key = extractLabelKey(lbl.textContent);
+    if(key.includes('women')) selected.push('women');
+    else if(key.includes('men')) selected.push('men');
+    else if(key.includes('nonbinary') || key.includes('non binary')) selected.push('nonbinary');
+    else if(key.includes('everyone')) selected.push('everyone');
+  });
+  if(selected.includes('everyone') || selected.length > 1) return 'everyone';
+  return selected[0] || 'everyone';
+}
+function collectInterests(){
+  return Array.from(document.querySelectorAll('.tag-filter.on'))
+    .map(t=>extractLabelKey(t.textContent)).filter(Boolean);
+}
+
+async function applyFilters(){
+  const dist = parseInt(document.getElementById('distVal').textContent, 10) || 50;
+  await apiPost(API.updateProfile, {
+    age_min: ageMin, age_max: ageMax, max_distance: dist,
+    interested_in: collectInterestedIn(),
+    looking_for: JSON.stringify(collectLookingFor()),
+    interests: JSON.stringify(collectInterests())
+  });
+  loadProfiles();
+}
+
+async function resetFilters(){
+  document.querySelectorAll('.tag-filter').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.checkbox-item input[type=checkbox]').forEach(c=>c.checked=false);
+  ageMin=22; ageMax=38;
+  document.getElementById('ageVal').textContent = '22 - 38';
+  document.getElementById('distVal').textContent = '50 km';
+  await apiPost(API.updateProfile, {
+    age_min:22, age_max:38, max_distance:50,
+    interested_in:'everyone', looking_for:'[]', interests:'[]'
+  });
+  loadProfiles();
+}
+
+async function boostProfile(){
+  const res = await apiPost(API.boost, {});
+  if(res?.success && res?.data?.message) alert(res.data.message);
+}
+
+async function loadPreferences(){
+  const payload = await apiGet(API.profile);
+  if(!payload) return;
+  const u = payload.data || payload;
+  if(u.age_min) ageMin = parseInt(u.age_min,10);
+  if(u.age_max) ageMax = parseInt(u.age_max,10);
+  document.getElementById('ageVal').textContent = `${ageMin} - ${ageMax}`;
+  const ranges = document.querySelectorAll('.filter-group input[type=range]');
+  if(ranges[0]) ranges[0].value = ageMin;
+  if(ranges[1]) ranges[1].value = ageMax;
+  if(ranges[2]){
+    const d = u.max_distance ? parseInt(u.max_distance,10) : 50;
+    ranges[2].value = d;
+    document.getElementById('distVal').textContent = `${d} km`;
+  }
+}
+
+async function loadProfiles(){
+  const payload = await apiGet(API.discover);
+  if(!payload) return;
+  const list = Array.isArray(payload.data) ? payload.data
+    : Array.isArray(payload.data?.data) ? payload.data.data
+    : Array.isArray(payload.profiles) ? payload.profiles
+    : Array.isArray(payload.data?.profiles) ? payload.data.profiles : [];
+  profiles = list;
+  currentIndex = 0;
+  renderSwipeStack();
+  renderGrid();
+}
+
+async function loadLikes(){
+  const payload = await apiGet(API.likes);
+  const likes = payload?.data?.likes || payload?.likes || [];
+  const sub = document.getElementById('matchAlertSub');
+  if(sub) sub.textContent = likes.length ? `You have ${likes.length} new likes waiting` : 'No new likes yet';
+
+  const listHTML = !likes.length
+    ? '<div class="empty-state">No likes yet.</div>'
+    : likes.map(l => {
+        const name = escapeHtml([l.first_name, l.last_name].filter(Boolean).join(' '));
+        const location = escapeHtml([l.city, l.country].filter(Boolean).join(', '));
+        const since = timeAgo(l.liked_at);
+        const badge = l.direction === 'superlike' ? 'Super' : 'Like';
+        return `
+          <div class="mini-profile" onclick="openProfile(${l.id})">
+            <div class="mini-avatar"><img src="${escapeHtml(avatarUrl(l))}" alt="${name}" loading="lazy"></div>
+            <div class="mini-info"><div class="mini-name">${name}</div><div class="mini-sub">${location} · ${since}</div></div>
+            <span class="mini-pct">${badge}</span>
+          </div>`;
+      }).join('');
+
+  const list = document.getElementById('likesList');
+  if(list) list.innerHTML = listHTML;
+}
+
+async function loadNotifications(){
+  const payload = await apiGet(API.notifications);
+  if(!payload?.data) return;
+  const notifs = payload.data.notifications || [];
+  const unread = payload.data.unread_count || 0;
+  setBadge('notifBadge', unread);
+  const msgCount = notifs.filter(n=>n.type==='message' && !n.is_read).length;
+  setBadge('msgBadge', msgCount);
+  // Update bottom nav badge
+  const bnBadge = document.getElementById('bnMsgBadge');
+  if(bnBadge){
+    if(msgCount > 0){ bnBadge.textContent = msgCount; bnBadge.classList.add('show'); }
+    else { bnBadge.classList.remove('show'); }
+  }
+  const feed = document.getElementById('activityFeed');
+  if(!feed) return;
+  if(!notifs.length){ feed.innerHTML = '<div class="empty-state">No recent activity.</div>'; return; }
+  feed.innerHTML = notifs.slice(0,6).map(n => {
+    const icon = n.type ? n.type.charAt(0).toUpperCase() : 'N';
+    const text = escapeHtml(n.title || 'Notification');
+    const time = timeAgo(n.created_at);
+    return `<div class="activity-item"><span class="activity-icon">${icon}</span><div class="activity-text">${text}</div><span class="activity-time">${time}</span></div>`;
+  }).join('');
+}
+
+function switchView(v){
+  const sv = document.getElementById('swipeView');
+  const gv = document.getElementById('gridView');
+  const sb = document.getElementById('swipeBtn');
+  const gb = document.getElementById('gridBtn');
+  if(v==='swipe'){
+    sv.style.display='flex'; gv.style.display='none';
+    sb.classList.add('active'); gb.classList.remove('active');
+  } else {
+    sv.style.display='none'; gv.style.display='block';
+    sb.classList.remove('active'); gb.classList.add('active');
+  }
+}
+
+function toggleTheme(){
+  const h = document.documentElement;
+  const b = document.getElementById('themeBtn');
+  h.dataset.theme = h.dataset.theme==='light' ? 'dark' : 'light';
+  b.innerHTML = h.dataset.theme==='dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+  localStorage.setItem('Novas-theme', h.dataset.theme);
+}
+
+// Init theme
+const saved = localStorage.getItem('Novas-theme');
+if(saved){
+  document.documentElement.dataset.theme = saved;
+  document.getElementById('themeBtn').innerHTML = saved==='dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+}
+
+// Auth check
+if(!getToken()) showAuthBanner(true);
+
+// Boot
+Promise.all([loadPreferences(), loadProfiles(), loadLikes(), loadNotifications()]);
+</script>
+</body>
+</html>

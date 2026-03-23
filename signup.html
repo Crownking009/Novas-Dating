@@ -1,0 +1,923 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Join Novas &mdash; Create Your Account</title>
+<meta name="description" content="Join Novas Dating today and create your profile to start finding meaningful relationships.">
+<meta name="keywords" content="dating, signup, join, create account, Novas">
+<meta property="og:title" content="Join Novas — Create Your Account">
+<meta property="og:description" content="Join Novas Dating today and create your profile to start finding meaningful relationships.">
+<meta property="og:image" content="/images/Novas-logo.png">
+<meta property="og:url" content="/signup.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Join Novas — Create Your Account">
+<meta name="twitter:description" content="Join Novas Dating today and create your profile to start finding meaningful relationships.">
+<meta name="twitter:image" content="/images/Novas-logo.png">
+<link rel="canonical" href="/signup.html">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --rose:#E8A4A4;--rose-deep:#C97B7B;--blush:#F5D5D5;--blush-light:#FDF0F0;
+  --gold:#D4A96A;--gold-light:#F0D9B5;--text-dark:#2A1A1A;--text-mid:#6B4444;
+  --text-light:#A07070;--white:#FFFFFF;--bg:#FDF8F8;--card-bg:#FFFFFF;
+  --border:rgba(232,164,164,0.3);--shadow:rgba(201,123,123,0.15);
+  --input-bg:#FFF8F8;--input-border:rgba(232,164,164,0.4);
+}
+[data-theme="dark"]{
+  --rose:#E8A4A4;--rose-deep:#C97B7B;--blush:#3D2323;--blush-light:#2A1818;
+  --gold:#D4A96A;--gold-light:#3D2E1A;--text-dark:#F5E8E8;--text-mid:#D4A4A4;
+  --text-light:#A07878;--white:#1E1010;--bg:#1A0F0F;--card-bg:#2A1818;
+  --border:rgba(232,164,164,0.15);--shadow:rgba(0,0,0,0.4);
+  --input-bg:#1E1212;--input-border:rgba(232,164,164,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-dark);min-height:100vh;transition:background 0.4s,color 0.4s}
+.page-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+
+/* LEFT PANEL */
+.left-panel{
+  background:linear-gradient(160deg,var(--rose-deep) 0%,#8B3A62 50%,var(--gold) 100%);
+  padding:3rem;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.left-panel::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.panel-logo{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;letter-spacing:0.04em;z-index:1;position:relative;text-decoration:none;display:flex;align-items:center;gap:8px}
+.panel-content{z-index:1;position:relative}
+.panel-content h2{color:#fff;font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;line-height:1.2;margin-bottom:1rem}
+.panel-content h2 em{font-style:italic;opacity:0.9}
+.panel-content p{color:rgba(255,255,255,0.8);font-size:0.95rem;line-height:1.7;margin-bottom:2rem}
+.panel-features{display:flex;flex-direction:column;gap:1rem}
+.panel-feat{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.9);font-size:0.88rem}
+.panel-feat-icon{width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.panel-stats{display:flex;gap:2rem;z-index:1;position:relative}
+.panel-stat{color:#fff}
+.panel-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600}
+.panel-stat-label{font-size:0.75rem;opacity:0.7;letter-spacing:0.05em}
+
+/* RIGHT PANEL */
+.right-panel{
+  padding:3rem;display:flex;flex-direction:column;
+  justify-content:center;overflow-y:auto;
+  background:var(--bg);
+}
+.form-header{margin-bottom:2rem}
+.form-header h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--text-dark);margin-bottom:0.5rem}
+.form-header p{font-size:0.9rem;color:var(--text-mid)}
+.form-header a{color:var(--rose-deep);text-decoration:none;font-weight:600}
+.back-link{color:var(--rose-deep);text-decoration:none;font-size:0.85rem;display:flex;align-items:center;gap:6px}
+.progress-bar-fill{width:25%;height:100%;background:linear-gradient(90deg,var(--rose-deep),var(--gold));border-radius:999px;transition:width .3s ease}
+.agree-row{margin-top:0.4rem}
+.terms-text{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:0.82rem;color:var(--text-mid)}
+.terms-checkbox{width:auto;margin:0}
+.photo-tip{font-size:0.88rem;color:var(--text-mid);margin-bottom:1rem;line-height:1.6}
+.success-link{display:inline-block;padding:14px 40px;background:linear-gradient(135deg,var(--rose-deep),var(--gold));color:#fff;border-radius:50px;text-decoration:none;font-weight:600;font-size:1rem;box-shadow:0 6px 30px var(--shadow)}
+.success-emoji svg{width:1em;height:1em}
+
+/* PROGRESS BAR */
+.progress-wrap{margin-bottom:2rem}
+.progress-steps{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.prog-step{
+  display:flex;align-items:center;gap:6px;font-size:0.75rem;
+  color:var(--text-light);font-weight:500;
+}
+.prog-step.active{color:var(--rose-deep)}
+.prog-step.done{color:var(--gold)}
+.prog-dot{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--border);color:var(--text-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;font-weight:700;transition:all 0.3s;
+}
+.prog-step.active .prog-dot{background:var(--rose-deep);color:#fff}
+.prog-step.done .prog-dot{background:var(--gold);color:#fff}
+.prog-line{flex:1;height:2px;background:var(--border);border-radius:2px;transition:background 0.3s}
+.prog-line.done{background:var(--gold)}
+.progress-bar-track{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--rose-deep),var(--gold));border-radius:4px;transition:width 0.4s ease}
+
+/* FORM STEPS */
+.form-step{display:none}
+.form-step.active{display:block}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1.2rem}
+.form-group.full{grid-column:span 2}
+label{display:block;font-size:0.8rem;font-weight:600;color:var(--text-mid);margin-bottom:6px;letter-spacing:0.03em;text-transform:uppercase}
+input,select,textarea{
+  width:100%;padding:12px 16px;border-radius:12px;
+  border:1.5px solid var(--input-border);
+  background:var(--input-bg);color:var(--text-dark);
+  font-family:'DM Sans',sans-serif;font-size:0.92rem;
+  transition:all 0.2s;outline:none;
+  -webkit-appearance:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--rose-deep);box-shadow:0 0 0 3px rgba(201,123,123,0.1)}
+input::placeholder,textarea::placeholder{color:var(--text-light)}
+textarea{resize:vertical;min-height:100px}
+.input-icon-wrap{position:relative}
+.input-icon-wrap input{padding-left:44px}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1.1rem;pointer-events:none}
+.pass-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:1.1rem;background:none;border:none;padding:0;color:inherit}
+
+/* INTEREST PILLS */
+.interests-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.interest-pill{
+  padding:7px 16px;border-radius:50px;
+  border:1.5px solid var(--border);
+  background:var(--card-bg);color:var(--text-mid);
+  font-size:0.82rem;cursor:pointer;transition:all 0.2s;
+  font-family:'DM Sans',sans-serif;
+  display:inline-flex;align-items:center;gap:6px;position:relative;
+}
+.interest-pill.selected{
+  background:var(--blush);border-color:var(--rose-deep);
+  color:var(--rose-deep);font-weight:600;
+}
+.interest-pill:hover{border-color:var(--rose)}
+
+/* LOOKING FOR CARDS */
+.looking-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.looking-card{
+  padding:16px;border-radius:16px;border:2px solid var(--border);
+  background:var(--card-bg);cursor:pointer;transition:all 0.2s;
+  text-align:center;
+}
+.looking-card:hover,.looking-card.selected{border-color:var(--rose-deep);background:var(--blush)}
+.looking-card .icon{font-size:1.8rem;margin-bottom:8px;display:block}
+.looking-card .title{font-size:0.85rem;font-weight:600;color:var(--text-dark)}
+.looking-card .desc{font-size:0.75rem;color:var(--text-light);margin-top:3px}
+
+/* PHOTO UPLOAD */
+.photo-upload-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.photo-slot{
+  aspect-ratio:3/4;border-radius:16px;
+  border:2px dashed var(--border);
+  background:var(--input-bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;
+}
+.photo-slot:hover{border-color:var(--rose);background:var(--blush)}
+.photo-slot .add-icon{font-size:1.5rem;color:var(--text-light)}
+.photo-slot .add-text{font-size:0.72rem;color:var(--text-light);margin-top:6px}
+.photo-slot.filled{border-style:solid;border-color:var(--rose);background:linear-gradient(135deg,var(--blush),var(--gold-light))}
+.photo-slot.filled .emoji{font-size:2.5rem}
+.photo-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.main-badge{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:var(--rose-deep);color:#fff;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:50px;letter-spacing:0.05em;white-space:nowrap}
+
+/* SUBMIT BUTTON */
+.btn-submit{
+  width:100%;padding:14px;border-radius:14px;
+  background:linear-gradient(135deg,var(--rose-deep),var(--gold));
+  color:#fff;border:none;cursor:pointer;
+  font-size:1rem;font-weight:600;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.3s;margin-top:1rem;
+  box-shadow:0 6px 30px var(--shadow);
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 40px var(--shadow)}
+.btn-back{
+  background:none;border:1.5px solid var(--border);color:var(--text-mid);
+  padding:12px;border-radius:14px;cursor:pointer;font-size:0.9rem;
+  font-family:'DM Sans',sans-serif;transition:all 0.2s;margin-top:0.5rem;width:100%;
+}
+.btn-back:hover{border-color:var(--rose)}
+.divider{display:flex;align-items:center;gap:12px;margin:1.5rem 0}
+.divider span{font-size:0.8rem;color:var(--text-light)}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.terms-text{font-size:0.75rem;color:var(--text-light);text-align:center;margin-top:1rem;line-height:1.5}
+.terms-text a{color:var(--rose-deep);text-decoration:none}
+.nav-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border);background:var(--card-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all 0.2s}
+.theme-toggle:hover{border-color:var(--rose)}
+.error-msg{color:#E84A4A;font-size:0.78rem;margin-top:6px;display:none}
+.success-wrap{text-align:center;padding:2rem 0;display:none}
+.success-wrap .big-emoji{font-size:4rem;margin-bottom:1rem;display:block;animation:bounce 1s ease infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.success-wrap h2{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--text-dark);margin-bottom:0.5rem}
+.success-wrap p{color:var(--text-mid);margin-bottom:2rem}
+.gender-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gender-card{padding:12px 8px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-bg);cursor:pointer;transition:all 0.2s;text-align:center;font-size:0.82rem;font-family:'DM Sans',sans-serif;color:var(--text-mid);display:flex;align-items:center;justify-content:center;gap:6px}
+.gender-card.selected{border-color:var(--rose-deep);background:var(--blush);color:var(--rose-deep);font-weight:600}
+.char-count{font-size:0.72rem;color:var(--text-light);text-align:right;margin-top:3px}
+.icon{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:currentColor}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.page-wrap{grid-template-columns:1fr}.left-panel{display:none}.right-panel{padding:2rem}}
+@media(max-width:500px){.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:1}.looking-grid{grid-template-columns:1fr}.photo-upload-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="icon-flower" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3c0 .6-.2 1.2-.5 1.7a3 3 0 0 1 3.5 2.9 3 3 0 0 1-1.7 2.7 3 3 0 0 1 1.7 2.7 3 3 0 0 1-3.5 2.9c.3.5.5 1.1.5 1.7a3 3 0 0 1-6 0c0-.6.2-1.2.5-1.7a3 3 0 0 1-3.5-2.9 3 3 0 0 1 1.7-2.7A3 3 0 0 1 6 9.6a3 3 0 0 1 3.5-2.9C9.2 6.2 9 5.6 9 5a3 3 0 0 1 3-3zm0 8a2 2 0 1 0 .001 4.001A2 2 0 0 0 12 10z"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="M9.2 16.6 4.9 12.3l1.4-1.4 2.9 2.9 8.5-8.5 1.4 1.4z"/></symbol>
+  <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9.7 8 11 4.5-1.3 8-6 8-11V5l-8-3zm0 4 4 1.5v3.7c0 3.5-2.3 6.9-4 7.7-1.7-.8-4-4.2-4-7.7V7.5L12 6z"/></symbol>
+  <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2 9 9 2 12l7 3 3 7 3-7 7-3-7-3-3-7z"/></symbol>
+  <symbol id="icon-globe" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2zm6.9 6h-3.2a14.8 14.8 0 0 0-1.4-3.6A8.02 8.02 0 0 1 18.9 8zM12 4c.9 1.1 1.7 2.7 2.2 4H9.8C10.3 6.7 11.1 5.1 12 4zM4.9 8a8.02 8.02 0 0 1 4.6-3.6A14.8 14.8 0 0 0 8.1 8H4.9zM4 12c0-.7.1-1.4.3-2h3.9a16.6 16.6 0 0 0 0 4H4.3c-.2-.6-.3-1.3-.3-2zm.9 4h3.2a14.8 14.8 0 0 0 1.4 3.6A8.02 8.02 0 0 1 4.9 16zM12 20c-.9-1.1-1.7-2.7-2.2-4h4.4c-.5 1.3-1.3 2.9-2.2 4zm2.5-0.4a14.8 14.8 0 0 0 1.4-3.6h3.2a8.02 8.02 0 0 1-4.6 3.6zM20 12c0 .7-.1 1.4-.3 2h-3.9a16.6 16.6 0 0 0 0-4h3.9c.2.6.3 1.3.3 2z"/></symbol>
+  <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M14 6 8 12l6 6 1.4-1.4L10.8 12l4.6-4.6z"/></symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M21 15.5A9 9 0 1 1 8.5 3a7 7 0 1 0 12.5 12.5z"/></symbol>
+  <symbol id="icon-sun" viewBox="0 0 24 24"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16v3m0 14v3m10-10h-3M5 12H2m15.4 6.6-2.1-2.1M8.7 7.5 6.6 5.4m11 0-2.1 2.1M8.7 16.5 6.6 18.6"/></symbol>
+  <symbol id="icon-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-7 2-7 4.5V21h14v-2.5C19 16 16 14 12 14z"/></symbol>
+  <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 6l8 6 8-6"/></symbol>
+  <symbol id="icon-lock" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h2v10H5V10h2zm2 0h6V8a3 3 0 0 0-6 0v2z"/></symbol>
+  <symbol id="icon-cake" viewBox="0 0 24 24"><path d="M5 14h14v6H5zm2-5h10l-1 3H8zm1-5h8v3H8z"/></symbol>
+  <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M6.6 3h3l1 5-2.2 1.1a12 12 0 0 0 5.5 5.5L15 12l5 1v3c0 1.1-.9 2-2 2A16 16 0 0 1 4 5c0-1.1.9-2 2-2z"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 4.2 7 13 7 13s7-8.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></symbol>
+  <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-8.1A5.5 5.5 0 0 1 12 5.7a5.5 5.5 0 0 1 9.5 7.2C19 16.4 12 21 12 21z"/></symbol>
+  <symbol id="icon-friends" viewBox="0 0 24 24"><path d="M7 12a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm10 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zM7 14c-2.7 0-5 1.3-5 3v2h6v-2c0-.7.2-1.4.6-2H7zm10 0h-1.6c.4.6.6 1.3.6 2v2h6v-2c0-1.7-2.3-3-5-3zM12 14a4 4 0 0 0-4 4v1h8v-1a4 4 0 0 0-4-4z"/></symbol>
+  <symbol id="icon-fire" viewBox="0 0 24 24"><path d="M13 2s2 3 2 6a3 3 0 0 1-6 0c0-2 1-4 1-4S6 7 6 12a6 6 0 0 0 12 0c0-5-5-10-5-10z"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 4h16v11H7l-3 3z"/></symbol>
+  <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-2h4l2 2h4v12H4zM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></symbol>
+  <symbol id="icon-video" viewBox="0 0 24 24"><path d="M4 6h12v12H4zM18 9l4-3v12l-4-3z"/></symbol>
+  <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 4 7 9h3v6h4V9h3zM5 18h14v2H5z"/></symbol>
+  <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M12 5c-5 0-9 5-9 7s4 7 9 7 9-5 9-7-4-7-9-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></symbol>
+  <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M3 4.3 4.3 3 21 19.7 19.7 21l-2.2-2.2A10.7 10.7 0 0 1 12 19c-5 0-9-5-9-7 0-1.3.9-3.3 2.7-5.1L3 4.3zm7.4 7.4a2 2 0 0 0 2.6 2.6l-2.6-2.6zm5.1 5.1-1.8-1.8A4 4 0 0 1 9 10.3L7.2 8.5A6.9 6.9 0 0 0 5 12c0 1.1 3 5 7 5 1.3 0 2.5-.3 3.5-.7zM12 5c1.8 0 3.4.5 4.7 1.2l-1.5 1.5A4 4 0 0 0 10 9.1L7.9 7A10 10 0 0 1 12 5z"/></symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2 9.3 8.7 2 9.8l5.5 4.7L6 22l6-3.6L18 22l-1.5-7.5L22 9.8l-7.3-1.1z"/></symbol>
+  <symbol id="icon-man" viewBox="0 0 24 24"><path d="M16 3h5v5h-2V6.4l-4.6 4.6a7 7 0 1 1-1.4-1.4L17.6 5H16z"/></symbol>
+  <symbol id="icon-woman" viewBox="0 0 24 24"><path d="M12 2a6 6 0 1 1-2 11.6V16H8v2h2v4h2v-4h2v-2h-2v-2.4A6 6 0 0 1 12 2z"/></symbol>
+  <symbol id="icon-nb" viewBox="0 0 24 24"><path d="M12 2 4 8l8 6 8-6-8-6zm0 9-8 6 8 5 8-5-8-6z"/></symbol>
+  <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="M12 3 10 8 5 10l5 2 2 5 2-5 5-2-5-2-2-5z"/></symbol>
+</svg>
+
+<div class="page-wrap">
+  <!-- LEFT -->
+  <div class="left-panel">
+    <a href="index.html" class="panel-logo"><svg class="icon" aria-hidden="true"><use href="#icon-flower"></use></svg> Novas</a>
+    <div class="panel-content">
+      <h2>Your love story<br/>starts <em>right here</em></h2>
+      <p>Join millions of real people finding meaningful connections every single day on Novas.</p>
+      <div class="panel-features">
+        <div class="panel-feat"><div class="panel-feat-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></div><span>Free to join &mdash; all premium features unlocked now</span></div>
+        <div class="panel-feat"><div class="panel-feat-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></div><span>Verified profiles &amp; secure platform</span></div>
+        <div class="panel-feat"><div class="panel-feat-icon"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg></div><span>AI matching that gets smarter every day</span></div>
+        <div class="panel-feat"><div class="panel-feat-icon"><svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg></div><span>Connect with people across 180+ countries</span></div>
+      </div>
+    </div>
+    <div class="panel-stats">
+      <div class="panel-stat"><div class="panel-stat-num">2.4M+</div><div class="panel-stat-label">Members</div></div>
+      <div class="panel-stat"><div class="panel-stat-num">48K+</div><div class="panel-stat-label">Couples</div></div>
+      <div class="panel-stat"><div class="panel-stat-num">180+</div><div class="panel-stat-label">Countries</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <div class="nav-top">
+      <a href="index.html" class="back-link"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg> Back to Home</a>
+      <button class="theme-toggle" type="button" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg></button>
+    </div>
+
+    <div class="form-header">
+      <h1>Create your account <svg class="icon" aria-hidden="true"><use href="#icon-flower"></use></svg></h1>
+      <p>Already have an account? <a href="login.html">Sign in here</a></p>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-wrap">
+      <div class="progress-steps">
+        <div class="prog-step active" id="ps1"><div class="prog-dot">1</div><span>Basics</span></div>
+        <div class="prog-line" id="pl1"></div>
+        <div class="prog-step" id="ps2"><div class="prog-dot">2</div><span>About You</span></div>
+        <div class="prog-line" id="pl2"></div>
+        <div class="prog-step" id="ps3"><div class="prog-dot">3</div><span>Looking For</span></div>
+        <div class="prog-line" id="pl3"></div>
+        <div class="prog-step" id="ps4"><div class="prog-dot">4</div><span>Photos</span></div>
+      </div>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+    </div>
+
+    <form id="signupForm" Novaslidate>
+      <div id="formError" class="error-msg" role="alert"></div>
+
+      <!-- STEP 1: BASICS -->
+      <div class="form-step active" id="step1">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon"><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg></span>
+              <input type="text" id="firstName" name="first_name" placeholder="Your first name" autocomplete="given-name" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="last_name" placeholder="Your last name" autocomplete="family-name" required/>
+          </div>
+          <div class="form-group full">
+            <label for="email">Email Address</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></span>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required/>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="password">Password</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon"><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg></span>
+              <input type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required/>
+              <button class="pass-toggle" type="button" onclick="togglePass('password',this)" aria-label="Show password">
+                <svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cake"></use></svg></span>
+              <input type="date" id="dob" name="dob" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></span>
+              <input type="tel" id="phone" name="phone" placeholder="+1 234 567 8900" autocomplete="tel" inputmode="tel"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country" required>
+              <option value="">Select country...</option>
+              <option value="Nigeria">Nigeria</option><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option>
+              <option value="Canada">Canada</option><option value="Australia">Australia</option><option value="France">France</option>
+              <option value="Germany">Germany</option><option value="Brazil">Brazil</option><option value="India">India</option>
+              <option value="Japan">Japan</option><option value="South Africa">South Africa</option><option value="UAE">UAE</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="city">City</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></span>
+              <input type="text" id="city" name="city" placeholder="Your city" autocomplete="address-level2" required/>
+            </div>
+          </div>
+        </div>
+        <div class="form-group agree-row">
+          <label class="terms-intro">I agree to the Terms of Service and Privacy Policy</label>
+          <label class="terms-text">
+            <input type="checkbox" id="terms" name="terms" required class="terms-checkbox"/>
+            I am 18 years or older and accept the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+          </label>
+        </div>
+        <button class="btn-submit" type="button" data-next="2">Continue &rarr;</button>
+      </div>
+      <!-- STEP 2: ABOUT -->
+      <div class="form-step" id="step2">
+        <div class="form-group">
+          <label>I identify as</label>
+          <div class="gender-grid" id="genderGrid">
+            <button class="gender-card" type="button" data-gender="male"><svg class="icon" aria-hidden="true"><use href="#icon-man"></use></svg> Man</button>
+            <button class="gender-card" type="button" data-gender="female"><svg class="icon" aria-hidden="true"><use href="#icon-woman"></use></svg> Woman</button>
+            <button class="gender-card" type="button" data-gender="non_binary"><svg class="icon" aria-hidden="true"><use href="#icon-nb"></use></svg> Non-binary</button>
+            <button class="gender-card" type="button" data-gender="genderqueer"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg> Genderqueer</button>
+            <button class="gender-card" type="button" data-gender="agender"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg> Agender</button>
+            <button class="gender-card" type="button" data-gender="prefer_not_to_say"><svg class="icon" aria-hidden="true"><use href="#icon-eye-off"></use></svg> Prefer not to say</button>
+          </div>
+          <input type="hidden" id="gender" name="gender"/>
+        </div>
+        <div class="form-group">
+          <label for="orientation">Sexual Orientation</label>
+          <select id="orientation" name="orientation">
+            <option value="straight">Straight / Heterosexual</option>
+            <option value="gay">Gay / Lesbian</option>
+            <option value="bisexual">Bisexual</option>
+            <option value="pansexual">Pansexual</option>
+            <option value="asexual">Asexual</option>
+            <option value="prefer_not_to_say">Prefer not to say</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="height">Height</label>
+            <select id="height" name="height">
+              <option value="">Prefer not to say</option>
+              <option value="under_5_0">Under 5'0" (152cm)</option>
+              <option value="5_0_5_3">5'0"&ndash;5'3" (152&ndash;160cm)</option>
+              <option value="5_4_5_7">5'4"&ndash;5'7" (163&ndash;170cm)</option>
+              <option value="5_8_5_11">5'8"&ndash;5'11" (173&ndash;180cm)</option>
+              <option value="6_0_6_3">6'0"&ndash;6'3" (183&ndash;191cm)</option>
+              <option value="6_4_plus">6'4"+ (193cm+)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="relStatus">Relationship Status</label>
+            <select id="relStatus" name="rel_status">
+              <option value="single">Single</option>
+              <option value="in_a_relationship">In a relationship</option>
+              <option value="married">Married</option>
+              <option value="complicated">It&apos;s complicated</option>
+              <option value="prefer_not_to_say">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="education">Education</label>
+            <select id="education" name="education">
+              <option value="">High School</option>
+              <option value="some_college">Some College</option>
+              <option value="bachelors">Bachelor&apos;s Degree</option>
+              <option value="masters">Master&apos;s Degree</option>
+              <option value="doctorate">PhD / Doctorate</option>
+              <option value="trade">Trade / Vocational</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="religion">Religion</label>
+            <select id="religion" name="religion">
+              <option value="">Prefer not to say</option>
+              <option value="christian">Christian</option>
+              <option value="muslim">Muslim</option>
+              <option value="jewish">Jewish</option>
+              <option value="hindu">Hindu</option>
+              <option value="buddhist">Buddhist</option>
+              <option value="atheist">Atheist</option>
+              <option value="agnostic">Agnostic</option>
+              <option value="spiritual">Spiritual</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bio">Bio &mdash; Tell your story</label>
+          <textarea id="bio" name="bio" maxlength="300" placeholder="Write something authentic about yourself — your passions, what makes you laugh, and what you're looking for..." oninput="updateCount()"></textarea>
+          <div class="char-count"><span id="bioCount">0</span>/300</div>
+        </div>
+      <div class="form-group">
+        <label>Your Interests (pick up to 10)</label>
+        <div class="interests-grid" id="interestsGrid">
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Art"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Art</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Music"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Music</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Travel"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Travel</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Cooking"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Cooking</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Books"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Books</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Fitness"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Fitness</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Movies"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Movies</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Gaming"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Gaming</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Nature"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Nature</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Pets"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Pets</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Dancing"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Dancing</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Yoga"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Yoga</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Photography"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Photography</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Sports"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Sports</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Theatre"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Theatre</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Wine & Dine"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Wine &amp; Dine</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Adventure"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Adventure</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Singing"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Singing</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Languages"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Languages</label>
+          <label class="interest-pill"><input class="sr-only" type="checkbox" name="interests[]" value="Tech"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Tech</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Lifestyle (optional)</label>
+        <div class="interests-grid">
+          <label class="interest-pill"><input class="sr-only" type="checkbox" id="smoker" name="smoker" value="1"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Smoker</label>
+          <label class="interest-pill"><input class="sr-only" type="checkbox" id="heavyDrinker" name="heavy_drinker" value="1"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Heavy drinker</label>
+          <label class="interest-pill"><input class="sr-only" type="checkbox" id="hasKids" name="has_kids" value="1"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Has kids</label>
+          <label class="interest-pill"><input class="sr-only" type="checkbox" id="petAllergy" name="pet_allergy" value="1"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Pet allergies</label>
+          <label class="interest-pill"><input class="sr-only" type="checkbox" id="livesFarAway" name="lives_far_away" value="1"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Lives far away</label>
+          <label class="interest-pill"><input class="sr-only" type="checkbox" id="workaholic" name="workaholic" value="1"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Workaholic</label>
+        </div>
+      </div>
+        <button class="btn-submit" type="button" data-next="3">Continue &rarr;</button>
+        <button class="btn-back" type="button" data-back="1">&larr; Go Back</button>
+      </div>
+      <!-- STEP 3: LOOKING FOR -->
+      <div class="form-step" id="step3">
+        <div class="form-group">
+          <label>I'm looking for (select all that apply)</label>
+          <div class="looking-grid" id="lookingGrid">
+            <label class="looking-card" data-value="Love & Romance">
+              <span class="icon"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></span><div class="title">Love &amp; Romance</div>
+              <div class="desc">Serious relationship</div>
+              <input class="sr-only" type="checkbox" name="looking_for[]" value="Love & Romance"/>
+            </label>
+            <label class="looking-card" data-value="Friendship">
+              <span class="icon"><svg class="icon" aria-hidden="true"><use href="#icon-friends"></use></svg></span><div class="title">Friendship</div>
+              <div class="desc">Genuine friends</div>
+              <input class="sr-only" type="checkbox" name="looking_for[]" value="Friendship"/>
+            </label>
+            <label class="looking-card" data-value="Friends with Benefits">
+              <span class="icon"><svg class="icon" aria-hidden="true"><use href="#icon-fire"></use></svg></span><div class="title">Friends with Benefits</div>
+              <div class="desc">Casual &amp; consensual</div>
+              <input class="sr-only" type="checkbox" name="looking_for[]" value="Friends with Benefits"/>
+            </label>
+            <label class="looking-card" data-value="Companionship">
+              <span class="icon"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg></span><div class="title">Companionship</div>
+              <div class="desc">Warm company</div>
+              <input class="sr-only" type="checkbox" name="looking_for[]" value="Companionship"/>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="interestedIn">I'm interested in</label>
+          <select id="interestedIn" name="interested_in">
+            <option value="women">Women</option>
+            <option value="men">Men</option>
+            <option value="everyone">Everyone (All genders)</option>
+            <option value="non_binary">Non-binary people</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ageMin">Age Range Min</label>
+            <input type="number" id="ageMin" name="age_min" value="18" min="18" max="99" required/>
+          </div>
+          <div class="form-group">
+            <label for="ageMax">Age Range Max</label>
+            <input type="number" id="ageMax" name="age_max" value="45" min="18" max="99" required/>
+          </div>
+          <div class="form-group">
+            <label for="maxDistance">Max Distance</label>
+            <select id="maxDistance" name="max_distance">
+              <option value="10">10 km / 6 mi</option>
+              <option value="25">25 km / 15 mi</option>
+              <option value="50" selected>50 km / 30 mi</option>
+              <option value="100">100 km / 60 mi</option>
+              <option value="250">Anywhere in my country</option>
+              <option value="500">Worldwide</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="relIntent">Relationship Intent</label>
+            <select id="relIntent" name="relationship_intent">
+              <option value="open">Open to anything</option>
+              <option value="serious">Something serious</option>
+              <option value="slow">Taking it slow</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Dealbreakers (optional)</label>
+          <div class="interests-grid">
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="dealbreakers[]" value="Smokers"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Smokers</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="dealbreakers[]" value="Heavy drinkers"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Heavy drinkers</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="dealbreakers[]" value="Has kids"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Has kids</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="dealbreakers[]" value="Pet allergies"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Pet allergies</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="dealbreakers[]" value="Lives far away"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Lives far away</label>
+            <label class="interest-pill"><input class="sr-only" type="checkbox" name="dealbreakers[]" value="Workaholics"/> <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> Workaholics</label>
+          </div>
+        </div>
+        <button class="btn-submit" type="button" data-next="4">Continue &rarr;</button>
+        <button class="btn-back" type="button" data-back="2">&larr; Go Back</button>
+      </div>
+      <!-- STEP 4: PHOTOS -->
+      <div class="form-step" id="step4">
+        <p class="photo-tip">Add at least 2 photos. Clear, recent photos get <strong>3x more matches.</strong> Your first photo is your main profile picture.</p>
+        <div class="photo-upload-grid" id="photoGrid">
+          <div class="photo-slot" data-slot="1">
+            <svg class="icon add-icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            <span class="add-text">Add Photo</span>
+            <input class="photo-input" type="file" accept="image/jpeg,image/png,image/webp"/>
+          </div>
+          <div class="photo-slot" data-slot="2">
+            <svg class="icon add-icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            <span class="add-text">Add Photo</span>
+            <input class="photo-input" type="file" accept="image/jpeg,image/png,image/webp"/>
+          </div>
+          <div class="photo-slot" data-slot="3">
+            <svg class="icon add-icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            <span class="add-text">Add Photo</span>
+            <input class="photo-input" type="file" accept="image/jpeg,image/png,image/webp"/>
+          </div>
+          <div class="photo-slot" data-slot="4">
+            <svg class="icon add-icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            <span class="add-text">Add Photo</span>
+            <input class="photo-input" type="file" accept="image/jpeg,image/png,image/webp"/>
+          </div>
+          <div class="photo-slot" data-slot="5">
+            <svg class="icon add-icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            <span class="add-text">Add Photo</span>
+            <input class="photo-input" type="file" accept="image/jpeg,image/png,image/webp"/>
+          </div>
+          <div class="photo-slot" data-slot="6">
+            <svg class="icon add-icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            <span class="add-text">Add Photo</span>
+            <input class="photo-input" type="file" accept="image/jpeg,image/png,image/webp"/>
+          </div>
+        </div>
+        <button class="btn-submit" type="submit" id="submitBtn">Create My Profile</button>
+        <button class="btn-back" type="button" data-back="3">&larr; Go Back</button>
+      </div>
+    </form>
+
+    <!-- SUCCESS -->
+    <div class="success-wrap" id="successWrap">
+      <span class="big-emoji success-emoji"><svg class="icon" aria-hidden="true"><use href="#icon-flower"></use></svg></span>
+      <h2>Welcome to Novas!</h2>
+      <p>Your profile is live! Let's find your first match.</p>
+      <a href="discover.html" class="success-link">Start Discovering &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+let currentStep=1;
+const totalSteps=4;
+const maxInterests=10;
+const photoState=new Map();
+let mainPhotoSlot=null;
+
+function goStep(n){
+  document.getElementById('step'+currentStep).classList.remove('active');
+  ['ps','pl'].forEach(p=>{
+    for(let i=1;i<=totalSteps;i++){
+      const el=document.getElementById(p+i);
+      if(!el)return;
+      el.classList.remove('active','done');
+    }
+  });
+  currentStep=n;
+  document.getElementById('step'+n).classList.add('active');
+  document.getElementById('progressFill').style.width=(n/totalSteps*100)+'%';
+  for(let i=1;i<=totalSteps;i++){
+    const ps=document.getElementById('ps'+i);
+    if(i<n){ps.classList.add('done');ps.querySelector('.prog-dot').textContent='\u2713'}
+    else if(i===n){ps.classList.add('active')}
+    const pl=document.getElementById('pl'+i);
+    if(pl&&i<n)pl.classList.add('done');
+  }
+  window.scrollTo(0,0);
+}
+
+function showError(msg){
+  const el=document.getElementById('formError');
+  if(!el) return;
+  el.textContent=msg;
+  el.style.display=msg?'block':'none';
+}
+
+function toggleTheme(){
+  const h=document.documentElement;const b=document.getElementById('themeBtn');
+  h.dataset.theme=h.dataset.theme==='light'?'dark':'light';
+  const icon=h.dataset.theme==='dark'?'#icon-sun':'#icon-moon';
+  b.innerHTML='<svg class="icon" aria-hidden="true"><use href="'+icon+'"></use></svg>';
+  localStorage.setItem('Novas-theme',h.dataset.theme);
+}
+
+function togglePass(id,el){
+  const inp=document.getElementById(id);
+  inp.type=inp.type==='password'?'text':'password';
+  const icon=inp.type==='password'?'#icon-eye':'#icon-eye-off';
+  el.innerHTML='<svg class="icon" aria-hidden="true"><use href="'+icon+'"></use></svg>';
+}
+
+function updateCount(){
+  document.getElementById('bioCount').textContent=document.getElementById('bio').value.length;
+}
+
+function ageFromDob(dob){
+  const d=new Date(dob);
+  if(Number.isNaN(d.getTime())) return 0;
+  const diff=Date.now()-d.getTime();
+  const ageDt=new Date(diff);
+  return Math.abs(ageDt.getUTCFullYear()-1970);
+}
+
+function validateStep(step){
+  showError('');
+  if(step===1){
+    const required=['firstName','lastName','email','password','dob','country','city','terms'];
+    for(const id of required){
+      const el=document.getElementById(id);
+      if(!el) continue;
+      if(!el.checkValidity()){
+        el.reportValidity();
+        return false;
+      }
+    }
+    const age=ageFromDob(document.getElementById('dob').value);
+    if(age<18){
+      showError('You must be at least 18 years old to join.');
+      return false;
+    }
+  }
+  if(step===2){
+    const selected=document.getElementById('gender').value;
+    if(!selected){
+      showError('Please select your gender.');
+      return false;
+    }
+  }
+  if(step===3){
+    const min=parseInt(document.getElementById('ageMin').value,10);
+    const max=parseInt(document.getElementById('ageMax').value,10);
+    if(Number.isNaN(min)||Number.isNaN(max)||min<18||max<18||min>max){
+      showError('Please enter a valid age range.');
+      return false;
+    }
+  }
+  return true;
+}
+function bindInterestLimits(){
+  const grid=document.getElementById('interestsGrid');
+  if(!grid) return;
+  grid.addEventListener('click',(e)=>{
+    const label=e.target.closest('.interest-pill');
+    if(!label) return;
+    const input=label.querySelector('input[type="checkbox"]');
+    if(!input) return;
+    if(!input.checked){
+      const selected=grid.querySelectorAll('input[type="checkbox"]:checked').length;
+      if(selected>=maxInterests){
+        e.preventDefault();
+        showError('You can select up to 10 interests.');
+        return;
+      }
+      input.checked=true;
+      label.classList.add('selected');
+    } else {
+      input.checked=false;
+      label.classList.remove('selected');
+    }
+  });
+}
+
+function bindLookingGrid(){
+  const grid=document.getElementById('lookingGrid');
+  if(!grid) return;
+  grid.addEventListener('click',(e)=>{
+    const card=e.target.closest('.looking-card');
+    if(!card) return;
+    const input=card.querySelector('input[type="checkbox"]');
+    if(!input) return;
+    input.checked=!input.checked;
+    card.classList.toggle('selected',input.checked);
+  });
+}
+
+function bindGender(){
+  const grid=document.getElementById('genderGrid');
+  if(!grid) return;
+  grid.addEventListener('click',(e)=>{
+    const btn=e.target.closest('.gender-card');
+    if(!btn) return;
+    grid.querySelectorAll('.gender-card').forEach(c=>c.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('gender').value=btn.dataset.gender;
+  });
+}
+
+function bindPhotoUploads(){
+  const grid=document.getElementById('photoGrid');
+  if(!grid) return;
+  grid.querySelectorAll('.photo-slot').forEach((slot)=>{
+    const input=slot.querySelector('.photo-input');
+    input.addEventListener('change',()=>{
+      const file=input.files && input.files[0];
+      if(!file) return;
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+        showError('Only JPEG, PNG, or WebP images are allowed.');
+        input.value='';
+        return;
+      }
+      const url=URL.createObjectURL(file);
+      let img=slot.querySelector('img');
+      if(!img){
+        img=document.createElement('img');
+        img.className='photo-preview';
+        slot.appendChild(img);
+      }
+      img.src=url;
+      slot.classList.add('filled');
+      photoState.set(slot.dataset.slot, file);
+      if(!mainPhotoSlot){
+        setMainSlot(slot);
+      }
+    });
+    slot.addEventListener('click',()=>{
+      if(!slot.classList.contains('filled')) return;
+      setMainSlot(slot);
+    });
+  });
+}
+
+function setMainSlot(slot){
+  document.querySelectorAll('.main-badge').forEach(b=>b.remove());
+  const badge=document.createElement('div');
+  badge.className='main-badge';
+  badge.textContent='MAIN PHOTO';
+  slot.appendChild(badge);
+  mainPhotoSlot=slot.dataset.slot;
+}
+
+async function submitSignup(e){
+  e.preventDefault();
+  showError('');
+  if(!validateStep(4)) return;
+
+  const photos=[...photoState.values()];
+  if(photos.length<2){
+    showError('Please add at least 2 photos to continue.');
+    return;
+  }
+
+  const btn=document.getElementById('submitBtn');
+  if(btn){ btn.disabled=true; btn.textContent='Creating account...'; }
+
+  try {
+    const form=document.getElementById('signupForm');
+    const data=Object.fromEntries(new FormData(form));
+
+    const lookingFor=[...form.querySelectorAll('[name="looking_for[]"]:checked')].map(el=>el.value);
+    const interests=[...form.querySelectorAll('[name="interests[]"]:checked')].map(el=>el.value);
+    const dealbreakers=[...form.querySelectorAll('[name="dealbreakers[]"]:checked')].map(el=>el.value);
+
+    const registerPayload={
+      first_name:data.first_name,
+      last_name:data.last_name,
+      email:data.email,
+      password:data.password,
+      dob:data.dob,
+      phone:data.phone || '',
+      country:data.country,
+      city:data.city
+    };
+
+    await NovasAPI.auth.register(registerPayload);
+
+    const profilePayload={
+      gender:data.gender,
+      orientation:data.orientation,
+      height:data.height || null,
+      rel_status:data.rel_status,
+      education:data.education || null,
+      religion:data.religion || null,
+      bio:data.bio || '',
+      interests:interests,
+      looking_for:lookingFor,
+      interested_in:data.interested_in,
+      relationship_intent:data.relationship_intent,
+      dealbreakers:dealbreakers,
+      smoker: document.getElementById('smoker')?.checked ? 1 : 0,
+      heavy_drinker: document.getElementById('heavyDrinker')?.checked ? 1 : 0,
+      has_kids: document.getElementById('hasKids')?.checked ? 1 : 0,
+      pet_allergy: document.getElementById('petAllergy')?.checked ? 1 : 0,
+      lives_far_away: document.getElementById('livesFarAway')?.checked ? 1 : 0,
+      workaholic: document.getElementById('workaholic')?.checked ? 1 : 0,
+      age_min:parseInt(data.age_min,10),
+      age_max:parseInt(data.age_max,10),
+      max_distance:parseInt(data.max_distance,10)
+    };
+
+    await NovasAPI.profile.update(profilePayload);
+
+    let uploadedMainId=null;
+    for(const [slotId,file] of photoState.entries()){
+      const res=await NovasAPI.profile.uploadPhoto(file);
+      if(slotId===mainPhotoSlot){
+        uploadedMainId=res.id;
+      }
+    }
+    if(uploadedMainId){
+      await NovasAPI.profile.setMainPhoto(uploadedMainId);
+    }
+
+    document.getElementById('step4').classList.remove('active');
+    document.getElementById('progressFill').style.width='100%';
+    document.getElementById('successWrap').style.display='block';
+    window.scrollTo(0,0);
+  } catch (err){
+    showError(err.message || 'Signup failed. Please try again.');
+    if(btn){ btn.disabled=false; btn.textContent='Create My Profile'; }
+  }
+}
+
+const saved=localStorage.getItem('Novas-theme');
+if(saved){
+  document.documentElement.dataset.theme=saved;
+  const b=document.getElementById('themeBtn');
+  const icon=saved==='dark'?'#icon-sun':'#icon-moon';
+  b.innerHTML='<svg class="icon" aria-hidden="true"><use href="'+icon+'"></use></svg>';
+}
+
+bindInterestLimits();
+bindLookingGrid();
+bindGender();
+bindPhotoUploads();
+
+document.querySelectorAll('[data-next]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const next=parseInt(btn.dataset.next,10);
+    if(validateStep(currentStep)) goStep(next);
+  });
+});
+
+document.querySelectorAll('[data-back]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const back=parseInt(btn.dataset.back,10);
+    goStep(back);
+  });
+});
+
+document.getElementById('signupForm').addEventListener('submit',submitSignup);
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign In - Novas</title>
+<meta name="description" content="Sign in to your Novas Dating account to access your matches and messages.">
+<meta name="keywords" content="dating, login, sign in, account, Novas">
+<meta property="og:title" content="Sign In - Novas">
+<meta property="og:description" content="Sign in to your Novas Dating account to access your matches and messages.">
+<meta property="og:image" content="/images/Novas-logo.png">
+<meta property="og:url" content="/login.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sign In - Novas">
+<meta name="twitter:description" content="Sign in to your Novas Dating account to access your matches and messages.">
+<meta name="twitter:image" content="/images/Novas-logo.png">
+<link rel="canonical" href="/login.html">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--rose:#E8A4A4;--rose-deep:#C97B7B;--blush:#F5D5D5;--blush-light:#FDF0F0;--gold:#D4A96A;--gold-light:#F0D9B5;--text-dark:#2A1A1A;--text-mid:#6B4444;--text-light:#A07070;--bg:#FDF8F8;--card-bg:#FFFFFF;--border:rgba(232,164,164,0.3);--shadow:rgba(201,123,123,0.15);--input-bg:#FFF8F8}
+[data-theme="dark"]{--rose:#E8A4A4;--rose-deep:#C97B7B;--blush:#3D2323;--blush-light:#2A1818;--gold:#D4A96A;--gold-light:#3D2E1A;--text-dark:#F5E8E8;--text-mid:#D4A4A4;--text-light:#A07878;--bg:#1A0F0F;--card-bg:#2A1818;--border:rgba(232,164,164,0.15);--shadow:rgba(0,0,0,0.4);--input-bg:#1E1212}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-dark);min-height:100vh;display:flex;align-items:stretch;transition:background 0.4s,color 0.4s}
+.page-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;width:100%}
+/* LEFT */
+.left-panel{background:linear-gradient(160deg,#8B3A62 0%,var(--rose-deep) 50%,var(--gold) 100%);padding:3rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.left-panel::after{content:"\f004";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;font-size:20rem;opacity:0.04;bottom:-40px;right:-40px;line-height:1}
+.panel-logo{color:#fff;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:8px}
+.panel-welcome{color:#fff}
+.panel-welcome h2{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;line-height:1.2;margin-bottom:1rem}
+.panel-welcome h2 em{font-style:italic;opacity:0.9}
+.panel-welcome p{opacity:0.8;font-size:0.95rem;line-height:1.7;max-width:360px}
+.panel-testimonial{background:rgba(255,255,255,0.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:20px;padding:1.5rem;border:1px solid rgba(255,255,255,0.2)}
+.panel-testi-text{color:rgba(255,255,255,0.9);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;line-height:1.5;margin-bottom:1rem}
+.panel-testi-author{display:flex;align-items:center;gap:10px;color:#fff}
+.panel-testi-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.panel-testi-name{font-weight:600;font-size:0.85rem}
+.panel-testi-loc{font-size:0.72rem;opacity:0.7}
+/* RIGHT */
+.right-panel{padding:3rem;display:flex;flex-direction:column;justify-content:center;background:var(--bg);overflow-y:auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:3rem}
+.top-bar a{color:var(--rose-deep);text-decoration:none;font-size:0.85rem;font-weight:500}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border);background:var(--card-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all 0.2s}
+.form-container{max-width:420px;width:100%;margin:0 auto}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--text-dark);margin-bottom:0.4rem}
+.form-title em{font-style:italic;color:var(--rose-deep)}
+.form-sub{font-size:0.9rem;color:var(--text-mid);margin-bottom:2rem}
+.form-sub a{color:var(--rose-deep);font-weight:600;text-decoration:none}
+.form-group{margin-bottom:1.2rem}
+label{display:block;font-size:0.78rem;font-weight:700;color:var(--text-mid);margin-bottom:6px;letter-spacing:0.04em;text-transform:uppercase}
+.input-wrap{position:relative}
+.input-wrap input{width:100%;padding:13px 44px;border-radius:13px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text-dark);font-family:'DM Sans',sans-serif;font-size:0.92rem;transition:all 0.2s;outline:none}
+.input-wrap input:focus{border-color:var(--rose-deep);box-shadow:0 0 0 3px rgba(201,123,123,0.1);background:var(--card-bg)}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1.05rem}
+.pass-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:1rem;background:none;border:none;padding:0}
+.forgot-row{display:flex;justify-content:flex-end;margin-top:6px}
+.forgot-row a{font-size:0.78rem;color:var(--rose-deep);text-decoration:none;font-weight:500}
+.forgot-row a.disabled{pointer-events:none;opacity:0.6}
+.btn-login{width:100%;padding:14px;border-radius:14px;background:linear-gradient(135deg,var(--rose-deep),var(--gold));color:#fff;border:none;cursor:pointer;font-size:1rem;font-weight:700;font-family:'DM Sans',sans-serif;transition:all 0.3s;margin-top:1rem;box-shadow:0 6px 30px var(--shadow)}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 10px 40px var(--shadow)}
+.remember-row{display:flex;align-items:center;gap:8px;margin-bottom:0.5rem}
+.remember-row input{width:16px;height:16px;accent-color:var(--rose-deep);cursor:pointer}
+.remember-row label{font-size:0.82rem;color:var(--text-mid);text-transform:none;letter-spacing:0;font-weight:400;margin:0;cursor:pointer}
+.terms-note{font-size:0.73rem;color:var(--text-light);text-align:center;margin-top:1.2rem;line-height:1.5}
+.terms-note a{color:var(--rose-deep);text-decoration:none}
+/* SHAKE ANIMATION */
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.shake{animation:shake 0.4s ease}
+/* ERROR */
+.error-msg{color:#E84A4A;font-size:0.78rem;margin-top:4px;padding:6px 12px;background:#FFF0F0;border-radius:8px;border-left:3px solid #E84A4A;display:none}
+.error-msg.success{color:#2E7D32;background:#E8F5E9;border-left:3px solid #2E7D32}
+@media(max-width:768px){.page-wrap{grid-template-columns:1fr}.left-panel{display:none}.right-panel{padding:2rem}}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="left-panel">
+    <a href="index.html" class="panel-logo"><i class="fa-solid fa-leaf"></i> Novas</a>
+    <div class="panel-welcome">
+      <h2>Welcome<br/><em>back to love</em></h2>
+      <p>Your matches, conversations, and connections are waiting for you. Sign in and let love Novas.</p>
+    </div>
+    <div class="panel-testimonial">
+      <div class="panel-testi-text">"I came back after a month away and had 12 new messages. Found the most incredible person. Novas changed my life."</div>
+      <div class="panel-testi-author">
+        <div class="panel-testi-avatar"><i class="fa-solid fa-user"></i></div>
+        <div><div class="panel-testi-name">Priya S.</div><div class="panel-testi-loc">Toronto, Canada</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="right-panel">
+    <div class="top-bar">
+      <a href="index.html">← Back to Home</a>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+    </div>
+    <div class="form-container">
+      <form id="loginForm" onsubmit="handleLogin(event)">
+      <h1 class="form-title">Sign <em>in</em></h1>
+      <p class="form-sub">New to Novas? <a href="signup.html">Create a free account →</a></p>
+      <div id="errorMsg" class="error-msg" role="alert" aria-live="polite">Incorrect email or password. Please try again.</div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
+          <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="you@example.com" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+          <input type="password" id="loginPass" name="password" autocomplete="current-password" placeholder="Your password" required/>
+          <button class="pass-toggle" type="button" onclick="togglePass()" aria-label="Toggle password visibility"><i class="fa-solid fa-eye"></i></button>
+        </div>
+        <div class="forgot-row"><a href="#" onclick="handleForgot();return false;">Forgot password?</a></div>
+      </div>
+      <div class="remember-row">
+        <input type="checkbox" id="rememberMe" checked/>
+        <label for="rememberMe">Keep me signed in for 30 days</label>
+      </div>
+      <button class="btn-login" type="submit">Sign In to Novas</button>
+      <p class="terms-note">By signing in you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+const API_LOGIN = '/api/auth.php?action=login';
+const API_FORGOT = '/api/auth.php?action=forgot-password';
+const API_ME = '/api/auth.php?action=me';
+const FORGOT_COOLDOWN_SECONDS = 30;
+
+function setAuthToken(token, remember){
+  if(remember){
+    localStorage.setItem('token', token);
+    sessionStorage.removeItem('token');
+  }else{
+    sessionStorage.setItem('token', token);
+    localStorage.removeItem('token');
+  }
+}
+
+function showMessage(text, isSuccess){
+  const err = document.getElementById('errorMsg');
+  err.textContent = text;
+  err.style.display = 'block';
+  err.classList.toggle('success', !!isSuccess);
+}
+
+function getAuthToken(){
+  return localStorage.getItem('token') || sessionStorage.getItem('token');
+}
+
+async function checkExistingSession(){
+  const token = getAuthToken();
+  if(!token) return;
+  try{
+    const res = await fetch(API_ME, {headers:{'Authorization':'Bearer ' + token}});
+    if(res.ok){
+      window.location.href = 'discover.html';
+    }
+  }catch(err){
+    // Silent fail to avoid blocking login flow on transient issues.
+  }
+}
+
+async function handleLogin(e){
+  if(e) e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const btn = document.querySelector('.btn-login');
+  if(!email || !pass){
+    showMessage('Please enter your email and password.', false);
+    document.querySelector('.form-container').classList.add('shake');
+    setTimeout(()=>document.querySelector('.form-container').classList.remove('shake'),500);
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+  btn.style.opacity = '0.8';
+  try{
+    const body = new URLSearchParams({email, password: pass});
+    const res = await fetch(API_LOGIN, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
+    const data = await res.json();
+    if(!res.ok || !data.success){
+      showMessage(data.error || 'Sign in failed. Please try again.', false);
+      btn.disabled = false;
+      btn.textContent = 'Sign In to Novas';
+      btn.style.opacity = '1';
+      return;
+    }
+    const token = data.data?.token || data.token;
+    if(token){
+      setAuthToken(token, document.getElementById('rememberMe').checked);
+    }
+    window.location.href = 'discover.html';
+  }catch(err){
+    showMessage('Network error. Please try again.', false);
+    btn.disabled = false;
+    btn.textContent = 'Sign In to Novas';
+    btn.style.opacity = '1';
+  }
+}
+
+function startForgotCooldown(seconds){
+  const link = document.querySelector('.forgot-row a');
+  if(!link) return;
+  let remaining = seconds;
+  link.classList.add('disabled');
+  link.dataset.originalText = link.dataset.originalText || link.textContent;
+  link.textContent = 'Resend in ' + remaining + 's';
+  const timer = setInterval(()=>{
+    remaining -= 1;
+    if(remaining <= 0){
+      clearInterval(timer);
+      link.classList.remove('disabled');
+      link.textContent = link.dataset.originalText || 'Forgot password?';
+      return;
+    }
+    link.textContent = 'Resend in ' + remaining + 's';
+  }, 1000);
+}
+
+async function handleForgot(){
+  const email = document.getElementById('loginEmail').value.trim();
+  if(!email){
+    showMessage('Enter your email to reset your password.', false);
+    return;
+  }
+  try{
+    const body = new URLSearchParams({email});
+    const res = await fetch(API_FORGOT, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body});
+    const data = await res.json();
+    if(res.ok && data.success){
+      showMessage('If that email exists, a reset link has been sent.', true);
+      startForgotCooldown(FORGOT_COOLDOWN_SECONDS);
+    }else{
+      showMessage(data.error || 'Could not send reset link.', false);
+    }
+  }catch(err){
+    showMessage('Network error. Please try again.', false);
+  }
+}
+
+function togglePass(){
+  const inp = document.getElementById('loginPass');
+  const btn = document.querySelector('.pass-toggle');
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.innerHTML = show ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+}
+
+function toggleTheme(){
+  const h = document.documentElement;
+  const b = document.getElementById('themeBtn');
+  h.dataset.theme = h.dataset.theme === 'light' ? 'dark' : 'light';
+  b.innerHTML = h.dataset.theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+  localStorage.setItem('Novas-theme', h.dataset.theme);
+}
+
+const saved = localStorage.getItem('Novas-theme');
+if(saved){
+  document.documentElement.dataset.theme = saved;
+  document.getElementById('themeBtn').innerHTML = saved === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+}
+checkExistingSession();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
